@@ -420,6 +420,18 @@
   .hm-pnl.pos { color: var(--favorite); } .hm-pnl.neg { color: var(--avoid); }
   details.hist-month .history-day { padding: 0 20px; }
   @media (max-width: 760px) { .card-toggle { padding: 8px 18px 12px; } details.hist-month > summary { padding: 14px 16px; gap: 12px; } details.hist-month .history-day { padding: 0 12px; } }
+  /* fix15.23 chart toggle */
+  .chart-switch { position: relative; }
+  .chart-switch > input { position: absolute; opacity: 0; pointer-events: none; }
+  .cs-tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+  .cs-tabs label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); padding: 9px 16px; cursor: pointer; transition: color .15s, background .15s; }
+  .cs-tabs label + label { border-left: 1px solid var(--border); }
+  .cs-tabs label:hover { color: var(--text); }
+  #cs-pnl:checked ~ .cs-tabs label[for="cs-pnl"], #cs-wl:checked ~ .cs-tabs label[for="cs-wl"] { color: var(--accent); background: var(--accent-soft); }
+  #cs-pnl:focus-visible ~ .cs-tabs label[for="cs-pnl"], #cs-wl:focus-visible ~ .cs-tabs label[for="cs-wl"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .chart-switch .cs-pane { display: none; }
+  #cs-pnl:checked ~ .cs-pane-pnl, #cs-wl:checked ~ .cs-pane-wl { display: block; }
+  @media (max-width: 760px) { .cs-tabs label { padding: 8px 12px; font-size: 0.64rem; } }
 </style>
 </head>
 <body>
@@ -446,7 +458,7 @@
     <div class="brand"><span class="brand-dot"></span>HIDDEN&nbsp;LINES</div>
     <nav class="tabs"><a class="tab on" href="#/picks" data-v="picks">Picks</a><a class="tab" href="#/bracket" data-v="bracket">Bracket</a></nav>
     <div class="meta-bar">
-      <strong>v4_2026-05-19</strong> · 130 features · stacked ensemble · updated <strong>4:01 PM ET</strong>
+      <strong>v4_2026-05-19</strong> · 130 features · stacked ensemble · updated <strong>4:07 PM ET</strong>
     </div>
   </div>
 </div>
@@ -472,23 +484,23 @@
           <span class="pick-text"><span class="num">$2.89</span> recommended wager on Oklahoma City Thunder (<span class="num">35.0%</span> of bankroll)</span>
         </li>
         <li class="pick-item pick-contrarian">
+          <span class="pick-matchup">TOR @ WAS</span>
+          <span class="pick-spread">(TOR -6.0)</span>
+          <span class="pick-text"><span class="num">$0.58*</span> recommended wager on Toronto Raptors (<span class="num">7.0%</span> of bankroll) (underdog haircut)</span>
+        </li>
+        <li class="pick-item pick-contrarian">
           <span class="pick-matchup">DAL @ GSW</span>
           <span class="pick-spread">(GSW -2.5)</span>
           <span class="pick-text">Not wagered: injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-<span class="num">39%</span> of expected production)</span>
-        </li>
-        <li class="pick-item pick-pass">
-          <span class="pick-matchup">TOR @ WAS</span>
-          <span class="pick-spread">(TOR -6.0)</span>
-          <span class="pick-text">No actionable bet</span>
         </li></ul>
 </div>
 
 <div class="summary-strip">
   <div class="summary-grid">
     <div class="summary-cell"><div class="summary-label">Games on Slate</div><div class="summary-value">3</div><div class="summary-sub">today</div></div>
-    <div class="summary-cell"><div class="summary-label">Actionable Bets</div><div class="summary-value favorite">1</div><div class="summary-sub">non-zero stakes</div></div>
-    <div class="summary-cell"><div class="summary-label">Passes / Avoid</div><div class="summary-value pass">2</div><div class="summary-sub">outside top 5 or AVOID</div></div>
-    <div class="summary-cell"><div class="summary-label">Total $ Recommended</div><div class="summary-value accent">$2.89</div><div class="summary-sub">across actionable bets</div></div>
+    <div class="summary-cell"><div class="summary-label">Actionable Bets</div><div class="summary-value favorite">2</div><div class="summary-sub">non-zero stakes</div></div>
+    <div class="summary-cell"><div class="summary-label">Passes / Avoid</div><div class="summary-value pass">1</div><div class="summary-sub">outside top 5 or AVOID</div></div>
+    <div class="summary-cell"><div class="summary-label">Total $ Recommended</div><div class="summary-value accent">$3.47</div><div class="summary-sub">across actionable bets</div></div>
   </div>
 </div>
 
@@ -526,7 +538,7 @@
           <div class="meta-row"><span>Projected Margin</span><strong>OKC -3.0</strong></div>
           <div class="meta-row"><span>Expected Value</span><strong>$+0.095 / $1</strong></div>
           <div class="meta-row"><span>Kelly Stake</span><strong>5.0% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$312,547</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$305,766</strong></div>
         </div>
         
         <div class="buy-line">
@@ -550,13 +562,79 @@
         <div><span class="attr-score">7.0</span><span class="attr-score-suffix"> / 10</span></div>
         <div>
           <div class="attr-label">Attractiveness · HIGH tier</div>
-          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">no signal confirmation</span><span class="tag">calibrated bin (±3pp)</span></div>
+          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">partial confirmation</span><span class="tag">calibrated bin (±3pp)</span></div>
         </div>
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model sees OKC winning at <span class="num">62%</span> vs Polymarket&#x27;s <span class="num">52.5%</span> — a <span class="num">9.5</span>pp gap that signals real mispricing, not noise.</li><li class="analysis-bullet">OKC&#x27;s ELO rating of <span class="num">1638</span> and a +<span class="num">5.5</span> offensive rating differential are the strongest drivers pushing this lean.</li><li class="analysis-bullet">Home defense quality edges further support OKC, with opponents averaging significantly fewer blocks against them.</li><li class="analysis-bullet">EV of <span class="num">$0.09</span> per dollar with ¼ Kelly sizing confirms this is a strong, disciplined play worth taking.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$2.89</span> on Oklahoma City Thunder — the model&#x27;s <span class="num">9.5</span>pp edge over Polymarket on a well-calibrated, ELO-backed home favorite is too large to leave on the table.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives OKC <span class="num">62%</span> vs Polymarket&#x27;s <span class="num">52.5%</span> — a <span class="num">9.5</span>pp gap that is well outside calibration noise and signals real edge.</li><li class="analysis-bullet">OKC&#x27;s ELO rating of <span class="num">1638</span> dominates the model, and their offensive rating advantage of +<span class="num">5.5</span> points per <span class="num">100</span> possessions is the clearest performance gap.</li><li class="analysis-bullet">Detroit&#x27;s rebounding and assist metrics push back slightly, but the SHAP signal is weak compared to OKC&#x27;s structural advantages.</li><li class="analysis-bullet">EV of <span class="num">$0.095</span> per dollar with ¼ Kelly staking confirms this is a strong, disciplined play — not a gamble, a value extraction.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$2.89</span> on Oklahoma City Thunder — model sees a <span class="num">9.5</span>pp edge over market price driven by superior ELO and offensive efficiency.</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="card contrarian">
+    <summary class="card-sum">
+    <div class="card-header">
+      <div>
+        <div class="matchup-line">Spread TOR -6.0</div>
+        <div class="matchup">Toronto Raptors <em>at</em> Washington Wizards</div>
+        <div class="game-time">TOR @ WAS · 2026-12-22</div>
+      </div>
+      <div class="bet-callout">
+        <div class="bet-label">Suggested Bet</div>
+        <div class="bet-amount">$0.58*</div>
+        <div class="bet-formula">attr/10 x 50% of bankroll x 0.25 underdog</div>
+        <div class="bet-pct">7.0% of bankroll</div>
+      </div>
+    </div>
+    <div class="direction-row">
+      <div class="direction-tag tag-contrarian">Contrarian Opportunity</div>
+      <div class="direction-text"><strong>Tail the underdog</strong> — model picks Toronto Raptors (AWAY), contrarian to market's pick.</div>
+    </div>
+    <div class="card-toggle"><span class="t-open">Show deep dive</span><span class="t-close">Hide deep dive</span></div>
+    </summary>
+    <div class="card-body">
+      <div>
+        <div class="panel-title">Model vs Market</div>
+        <table class="prob-table">
+          <tr><td class="team">Washington Wizards</td><td class="num">44.8%</td><td class="num">51.5%</td><td class="delta delta-neg">-6.7</td></tr>
+          <tr><td class="team">Toronto Raptors</td><td class="num">55.2%</td><td class="num">48.5%</td><td class="delta delta-pos">+6.7</td></tr></table>
+        <div class="meta-rows">
+          <div class="meta-row"><span>Projected Margin</span><strong>TOR -6.0</strong></div>
+          <div class="meta-row"><span>Expected Value</span><strong>$+0.067 / $1</strong></div>
+          <div class="meta-row"><span>Kelly Stake</span><strong>3.2% of bankroll</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$293,967</strong></div>
+        </div>
+        
+        <div class="buy-line">
+          <strong>→ Buy Toronto Raptors (AWAY)</strong> at 0.485 · Kelly 3.2% · EV $+0.067/$1
+        </div>
+      </div>
+      <div>
+        <div class="panel-title">Top SHAP Drivers</div>
+        
+        <div class="driver-block">
+          <div class="driver-team">Pushing toward Washington Wizards</div>
+          <ul class="driver-list"><li class="driver"><span class="driver-name">away team&#x27;s available defensive production %</span><span class="driver-share">20%</span></li><li class="driver"><span class="driver-name">away team&#x27;s available player production %</span><span class="driver-share">15%</span></li><li class="driver"><span class="driver-name">home vs away gap in opponents&#x27; blocks against</span><span class="driver-share">12%</span></li></ul>
+        </div>
+        
+        <div class="driver-block">
+          <div class="driver-team">Pushing toward Toronto Raptors</div>
+          <ul class="driver-list"><li class="driver"><span class="driver-name">away win probability from ELO alone</span><span class="driver-share">22%</span></li><li class="driver"><span class="driver-name">home win probability from ELO alone</span><span class="driver-share">19%</span></li><li class="driver"><span class="driver-name">ELO rating gap (home minus away)</span><span class="driver-share">19%</span></li></ul>
+        </div>
+      </div>
+      <div class="attractiveness">
+        <div><span class="attr-score">5.6</span><span class="attr-score-suffix"> / 10</span></div>
+        <div>
+          <div class="attr-label">Attractiveness · MEDIUM tier</div>
+          <div class="attr-tags"><span class="tag">moderate edge</span><span class="tag">decent liquidity</span><span class="tag">partial confirmation</span><span class="tag">calibrated bin (±3pp)</span><span class="tag">underdog haircut (x0.25)</span></div>
+        </div>
+      </div>
+      <div class="analysis">
+        <div class="panel-title">Analysis</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Toronto <span class="num">55.2%</span> vs Polymarket&#x27;s <span class="num">48.5%</span> — a <span class="num">6.7</span>pp gap that clears calibration noise and signals real edge.</li><li class="analysis-bullet">ELO drives this pick hard: Toronto holds a <span class="num">231</span>-point ELO advantage, making them the stronger team by a wide margin.</li><li class="analysis-bullet">Toronto also forces opponents into worse defensive ratings by <span class="num">6.6</span> points, confirming they outclass Washington on both ends.</li><li class="analysis-bullet">EV of <span class="num">$0.07</span> per dollar with ¼ Kelly at <span class="num">3.2%</span> bankroll is modest but disciplined — a small, legitimate contrarian play.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$0.58</span> on Toronto because a <span class="num">231</span>-point ELO gap and superior opponent defensive ratings make them meaningfully undervalued at current market odds.</div>
       </div>
     </div>
   </details>
@@ -577,7 +655,7 @@
       </div>
     </div>
     <div class="direction-row">
-      <div class="direction-tag tag-contrarian">Contrarian Opportunity (Strong)</div>
+      <div class="direction-tag tag-contrarian">Contrarian Opportunity</div>
       <div class="direction-text"><strong>Tail the underdog</strong> — model picks Golden State Warriors (HOME), contrarian to market's pick. <strong>Not wagered:</strong> injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-39% of expected production).</div>
     </div>
     <div class="card-toggle"><span class="t-open">Show deep dive</span><span class="t-close">Hide deep dive</span></div>
@@ -586,13 +664,13 @@
       <div>
         <div class="panel-title">Model vs Market</div>
         <table class="prob-table">
-          <tr><td class="team">Golden State Warriors</td><td class="num">57.4%</td><td class="num">45.5%</td><td class="delta delta-pos">+11.9</td></tr>
-          <tr><td class="team">Dallas Mavericks</td><td class="num">42.6%</td><td class="num">54.5%</td><td class="delta delta-neg">-11.9</td></tr></table>
+          <tr><td class="team">Golden State Warriors</td><td class="num">57.4%</td><td class="num">43.5%</td><td class="delta delta-pos">+13.9</td></tr>
+          <tr><td class="team">Dallas Mavericks</td><td class="num">42.6%</td><td class="num">56.5%</td><td class="delta delta-neg">-13.9</td></tr></table>
         <div class="meta-rows">
           <div class="meta-row"><span>Projected Margin</span><strong>GSW -2.5</strong></div>
-          <div class="meta-row"><span>Expected Value</span><strong>$+0.119 / $1</strong></div>
-          <div class="meta-row"><span>Kelly Stake</span><strong>5.4% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$200,743</strong></div>
+          <div class="meta-row"><span>Expected Value</span><strong>$+0.139 / $1</strong></div>
+          <div class="meta-row"><span>Kelly Stake</span><strong>6.1% of bankroll</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$198,513</strong></div>
         </div>
         
       </div>
@@ -610,79 +688,16 @@
         </div>
       </div>
       <div class="attractiveness">
-        <div><span class="attr-score">7.1</span><span class="attr-score-suffix"> / 10</span></div>
-        <div>
-          <div class="attr-label">Attractiveness · HIGH tier</div>
-          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">partial confirmation</span><span class="tag">calibrated bin (±3pp)</span><span class="tag">daily limit: rank #0</span></div>
-        </div>
-      </div>
-      <div class="analysis">
-        <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Golden State <span class="num">57.4%</span> vs Polymarket&#x27;s <span class="num">45.5%</span> — an <span class="num">11.9</span>pp gap that is actionable, not noise.</li><li class="analysis-bullet">ELO strongly favors the Warriors at home; Dallas is underperforming on road production metrics.</li><li class="analysis-bullet">Golden State&#x27;s opponents post low block rates against them, signaling easier offensive flow at home.</li><li class="analysis-bullet">EV of <span class="num">$0.119</span> per dollar and a confirmed money-flow lean (<span class="num">20.7%</span> GSW) validate the contrarian play.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Not wagered (injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-<span class="num">39%</span> of expected production)). Model favors Golden State Warriors — the market is overrating Dallas by <span class="num">12</span> points and the model&#x27;s calibration supports a strong home-team edge.</div>
-      </div>
-    </div>
-  </details>
-
-  <details class="card pass">
-    <summary class="card-sum">
-    <div class="card-header">
-      <div>
-        <div class="matchup-line">Spread TOR -6.0</div>
-        <div class="matchup">Toronto Raptors <em>at</em> Washington Wizards</div>
-        <div class="game-time">TOR @ WAS · 2026-12-22</div>
-      </div>
-      <div class="bet-callout">
-        <div class="bet-label">Suggested Bet</div>
-        <div class="bet-amount">$0.00</div>
-        <div class="bet-formula">pass: inside calibration noise</div>
-        
-      </div>
-    </div>
-    <div class="direction-row">
-      <div class="direction-tag tag-pass">Pass</div>
-      <div class="direction-text"><strong>No actionable edge</strong> — gap is inside calibration noise; no meaningful disagreement to exploit.</div>
-    </div>
-    <div class="card-toggle"><span class="t-open">Show deep dive</span><span class="t-close">Hide deep dive</span></div>
-    </summary>
-    <div class="card-body">
-      <div>
-        <div class="panel-title">Model vs Market</div>
-        <table class="prob-table">
-          <tr><td class="team">Washington Wizards</td><td class="num">44.8%</td><td class="num">50.5%</td><td class="delta delta-neg">-5.7</td></tr>
-          <tr><td class="team">Toronto Raptors</td><td class="num">55.2%</td><td class="num">49.5%</td><td class="delta delta-pos">+5.7</td></tr></table>
-        <div class="meta-rows">
-          <div class="meta-row"><span>Projected Margin</span><strong>TOR -6.0</strong></div>
-          <div class="meta-row"><span>Expected Value</span><strong>$+0.057 / $1</strong></div>
-          <div class="meta-row"><span>Kelly Stake</span><strong>2.8% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$274,662</strong></div>
-        </div>
-        
-      </div>
-      <div>
-        <div class="panel-title">Top SHAP Drivers</div>
-        
-        <div class="driver-block">
-          <div class="driver-team">Pushing toward Washington Wizards</div>
-          <ul class="driver-list"><li class="driver"><span class="driver-name">away team&#x27;s available defensive production %</span><span class="driver-share">20%</span></li><li class="driver"><span class="driver-name">away team&#x27;s available player production %</span><span class="driver-share">15%</span></li><li class="driver"><span class="driver-name">home vs away gap in opponents&#x27; blocks against</span><span class="driver-share">12%</span></li></ul>
-        </div>
-        
-        <div class="driver-block">
-          <div class="driver-team">Pushing toward Toronto Raptors</div>
-          <ul class="driver-list"><li class="driver"><span class="driver-name">away win probability from ELO alone</span><span class="driver-share">22%</span></li><li class="driver"><span class="driver-name">home win probability from ELO alone</span><span class="driver-share">19%</span></li><li class="driver"><span class="driver-name">ELO rating gap (home minus away)</span><span class="driver-share">19%</span></li></ul>
-        </div>
-      </div>
-      <div class="attractiveness">
-        <div><span class="attr-score">4.0</span><span class="attr-score-suffix"> / 10</span></div>
+        <div><span class="attr-score">6.2</span><span class="attr-score-suffix"> / 10</span></div>
         <div>
           <div class="attr-label">Attractiveness · MEDIUM tier</div>
-          <div class="attr-tags"><span class="tag">moderate edge</span><span class="tag">decent liquidity</span><span class="tag">no signal confirmation</span><span class="tag">calibrated bin (±3pp)</span></div>
+          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">no signal confirmation</span><span class="tag">calibrated bin (±3pp)</span><span class="tag">daily limit: rank #0</span></div>
         </div>
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Toronto <span class="num">55.2%</span> vs Polymarket&#x27;s <span class="num">49.5%</span> — a <span class="num">5.7</span>pp gap that clears calibration noise and signals real edge.</li><li class="analysis-bullet">ELO drives the call: Toronto&#x27;s rating is <span class="num">231</span> points higher, translating to a <span class="num">68%</span> ELO-implied win probability the market is ignoring.</li><li class="analysis-bullet">Toronto also holds a meaningful defensive rating advantage, outperforming opponents by <span class="num">6.6</span> points per <span class="num">100</span> possessions more than Washington.</li><li class="analysis-bullet">Money flow leans Washington at <span class="num">6%</span>, not confirming the model — this is a contrarian play, so size accordingly and expect friction.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$4.00</span> on Toronto Raptors because a <span class="num">231</span>-point ELO gap and superior defensive metrics give them a <span class="num">5.7</span>pp market edge the Polymarket crowd is underpricing.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Golden State <span class="num">57.4%</span> vs Polymarket&#x27;s <span class="num">43.5%</span> — a <span class="num">13.9</span>pp gap that is signal, not noise.</li><li class="analysis-bullet">ELO strongly favors the Warriors at home; Dallas is underperforming on net rating differential by over <span class="num">6</span> points.</li><li class="analysis-bullet">Golden State&#x27;s opponents are blocking at a high rate (<span class="num">3.9</span>/game), flagging defensive intensity that suits a home stand.</li><li class="analysis-bullet">EV of <span class="num">$0.14</span> per dollar with ¼ Kelly confirms this is a real edge, not a marginal play — market is mispricing the home side.</li><li class="analysis-bullet">Money flow leaning Dallas (<span class="num">87%</span> of order book not on Warriors) means you are fading the crowd, which is exactly what a <span class="num">13.9</span>pp model gap calls for.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Not wagered (injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-<span class="num">39%</span> of expected production)). Model favors Golden State Warriors because the model sees a <span class="num">13.9</span>pp edge the market has completely missed, pricing Dallas as the favorite in what is a Warriors home win.</div>
       </div>
     </div>
   </details>
@@ -2062,10 +2077,14 @@
 </div>
 
 <div class="charts-section">
-  <div class="section-label">Performance Charts<span class="section-label-count">cumulative P&amp;L + daily W-L by date</span></div>
-  <div class="chart-block">
-    <div class="chart-title">Cumulative Net P&amp;L by Date</div>
-    <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+  <div class="section-label">Performance Charts<span class="section-label-count">cumulative P&amp;L · daily W-L by date</span></div>
+  <div class="chart-switch">  <!-- fix15.23 chart toggle -->
+    <input type="radio" name="chart-sel" id="cs-pnl" checked>
+    <input type="radio" name="chart-sel" id="cs-wl">
+    <div class="cs-tabs" role="tablist"><label for="cs-pnl">Net P&amp;L</label><label for="cs-wl">Wins vs Losses</label></div>
+    <div class="chart-block cs-pane cs-pane-pnl">
+      <div class="chart-title">Cumulative Net P&amp;L by Date</div>
+      <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
 <line x1="70" y1="30.0" x2="930" y2="30.0" stroke="#1f2530" stroke-width="1"/>
 <text x="62" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$33.09</text>
 <line x1="70" y1="70.0" x2="930" y2="70.0" stroke="#1f2530" stroke-width="1"/>
@@ -2267,10 +2286,10 @@
 <text x="915.9" y="238.0" transform="rotate(-90 915.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-20</text>
 <text x="930.0" y="238.0" transform="rotate(-90 930.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-21</text>
 </svg>
-  </div>
-  <div class="chart-block">
-    <div class="chart-title">Daily Wins vs Losses</div>
-    <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+    </div>
+    <div class="chart-block cs-pane cs-pane-wl">
+      <div class="chart-title">Daily Wins vs Losses</div>
+      <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
 <line x1="70" y1="230.0" x2="930" y2="230.0" stroke="#1f2530" stroke-width="1"/>
 <text x="62" y="234.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">0</text>
 <line x1="70" y1="163.3" x2="930" y2="163.3" stroke="#1f2530" stroke-width="1"/>
@@ -2513,6 +2532,7 @@
 <text x="923.1" y="238.0" transform="rotate(-90 923.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-21</text>
 <line x1="70" y1="230" x2="930" y2="230" stroke="#2a3140" stroke-width="1"/>
 </svg>
+    </div>
   </div>
 </div>
 </div>
