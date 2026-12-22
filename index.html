@@ -432,6 +432,22 @@
   .chart-switch .cs-pane { display: none; }
   #cs-pnl:checked ~ .cs-pane-pnl, #cs-wl:checked ~ .cs-pane-wl { display: block; }
   @media (max-width: 760px) { .cs-tabs label { padding: 8px 12px; font-size: 0.64rem; } }
+  /* fix15.24 date ranges + phone charts */
+  .cs-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .cs-bar .cs-tabs { margin-bottom: 0; }
+  #cr-7:checked ~ .cs-bar label[for="cr-7"], #cr-30:checked ~ .cs-bar label[for="cr-30"], #cr-all:checked ~ .cs-bar label[for="cr-all"],
+  #cs-pnl:checked ~ .cs-bar label[for="cs-pnl"], #cs-wl:checked ~ .cs-bar label[for="cs-wl"] { color: var(--accent); background: var(--accent-soft); }
+  #cr-7:focus-visible ~ .cs-bar label[for="cr-7"], #cr-30:focus-visible ~ .cs-bar label[for="cr-30"], #cr-all:focus-visible ~ .cs-bar label[for="cr-all"],
+  #cs-pnl:focus-visible ~ .cs-bar label[for="cs-pnl"], #cs-wl:focus-visible ~ .cs-bar label[for="cs-wl"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .cr-view { display: none; }
+  #cr-7:checked ~ .cs-pane .cr-v7, #cr-30:checked ~ .cs-pane .cr-v30, #cr-all:checked ~ .cs-pane .cr-vall { display: block; }
+  .cw-narrow { display: none; }
+  @media (max-width: 600px) {
+    .cw-wide { display: none; }
+    .cw-narrow { display: block; }
+    .chart-svg.chart-svg-narrow { max-height: none; }
+    .chart-svg.chart-svg-narrow text { font-size: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -441,7 +457,7 @@
     <div class="pnl-row row-financial">
       <div class="pnl-cell"><div class="pnl-label">Bankroll</div><div class="pnl-value accent">$8.25</div></div>
       <div class="pnl-cell"><div class="pnl-label">Record</div><div class="pnl-value">51-59<span class="pnl-record-rate">46%</span></div></div>
-      <div class="pnl-cell"><div class="pnl-label">Net P&amp;L</div><div class="pnl-value neg">-$41.75</div></div>
+      <div class="pnl-cell"><div class="pnl-label">Net P&amp;L</div><div class="pnl-value neg">-$41.75<span class="pnl-record-rate">-83.5%</span></div></div>
       <div class="pnl-cell"><div class="pnl-label">Started</div><div class="pnl-value">$50.00</div></div>
     </div>
     <div class="pnl-row row-tiers">
@@ -458,7 +474,7 @@
     <div class="brand"><span class="brand-dot"></span>HIDDEN&nbsp;LINES</div>
     <nav class="tabs"><a class="tab on" href="#/picks" data-v="picks">Picks</a><a class="tab" href="#/bracket" data-v="bracket">Bracket</a></nav>
     <div class="meta-bar">
-      <strong>v4_2026-05-19</strong> · 130 features · stacked ensemble · updated <strong>4:07 PM ET</strong>
+      <strong>v4_2026-05-19</strong> · 130 features · stacked ensemble · updated <strong>4:25 PM ET</strong>
     </div>
   </div>
 </div>
@@ -538,7 +554,7 @@
           <div class="meta-row"><span>Projected Margin</span><strong>OKC -3.0</strong></div>
           <div class="meta-row"><span>Expected Value</span><strong>$+0.095 / $1</strong></div>
           <div class="meta-row"><span>Kelly Stake</span><strong>5.0% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$305,766</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$328,914</strong></div>
         </div>
         
         <div class="buy-line">
@@ -562,13 +578,13 @@
         <div><span class="attr-score">7.0</span><span class="attr-score-suffix"> / 10</span></div>
         <div>
           <div class="attr-label">Attractiveness · HIGH tier</div>
-          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">partial confirmation</span><span class="tag">calibrated bin (±3pp)</span></div>
+          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">no signal confirmation</span><span class="tag">calibrated bin (±3pp)</span></div>
         </div>
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives OKC <span class="num">62%</span> vs Polymarket&#x27;s <span class="num">52.5%</span> — a <span class="num">9.5</span>pp gap that is well outside calibration noise and signals real edge.</li><li class="analysis-bullet">OKC&#x27;s ELO rating of <span class="num">1638</span> dominates the model, and their offensive rating advantage of +<span class="num">5.5</span> points per <span class="num">100</span> possessions is the clearest performance gap.</li><li class="analysis-bullet">Detroit&#x27;s rebounding and assist metrics push back slightly, but the SHAP signal is weak compared to OKC&#x27;s structural advantages.</li><li class="analysis-bullet">EV of <span class="num">$0.095</span> per dollar with ¼ Kelly staking confirms this is a strong, disciplined play — not a gamble, a value extraction.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$2.89</span> on Oklahoma City Thunder — model sees a <span class="num">9.5</span>pp edge over market price driven by superior ELO and offensive efficiency.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model sees OKC winning at <span class="num">62%</span> vs Polymarket&#x27;s <span class="num">52.5%</span> — a <span class="num">9.5</span>pp gap that signals real mispricing, not noise.</li><li class="analysis-bullet">OKC&#x27;s ELO rating of <span class="num">1639</span> and a +<span class="num">5.5</span> offensive rating differential are the top drivers pushing the model toward the Thunder.</li><li class="analysis-bullet">EV of <span class="num">$0.095</span> per dollar and a <span class="num">5%</span> Kelly stake confirm this is a strong, high-confidence play worth acting on.</li><li class="analysis-bullet">Money flow leans Detroit (<span class="num">5.8%</span>), but liquidity is healthy at <span class="num">$329</span>K — market is simply wrong here, not illiquid or manipulated.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$2.89</span> on Oklahoma City Thunder — model&#x27;s <span class="num">9.5</span>pp edge over Polymarket, backed by superior ELO and offensive efficiency, makes this the clearest mispricing on the board.</div>
       </div>
     </div>
   </details>
@@ -604,7 +620,7 @@
           <div class="meta-row"><span>Projected Margin</span><strong>TOR -6.0</strong></div>
           <div class="meta-row"><span>Expected Value</span><strong>$+0.067 / $1</strong></div>
           <div class="meta-row"><span>Kelly Stake</span><strong>3.2% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$293,967</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$315,079</strong></div>
         </div>
         
         <div class="buy-line">
@@ -628,13 +644,13 @@
         <div><span class="attr-score">5.6</span><span class="attr-score-suffix"> / 10</span></div>
         <div>
           <div class="attr-label">Attractiveness · MEDIUM tier</div>
-          <div class="attr-tags"><span class="tag">moderate edge</span><span class="tag">decent liquidity</span><span class="tag">partial confirmation</span><span class="tag">calibrated bin (±3pp)</span><span class="tag">underdog haircut (x0.25)</span></div>
+          <div class="attr-tags"><span class="tag">moderate edge</span><span class="tag">decent liquidity</span><span class="tag">no signal confirmation</span><span class="tag">calibrated bin (±3pp)</span><span class="tag">underdog haircut (x0.25)</span></div>
         </div>
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Toronto <span class="num">55.2%</span> vs Polymarket&#x27;s <span class="num">48.5%</span> — a <span class="num">6.7</span>pp gap that clears calibration noise and signals real edge.</li><li class="analysis-bullet">ELO drives this pick hard: Toronto holds a <span class="num">231</span>-point ELO advantage, making them the stronger team by a wide margin.</li><li class="analysis-bullet">Toronto also forces opponents into worse defensive ratings by <span class="num">6.6</span> points, confirming they outclass Washington on both ends.</li><li class="analysis-bullet">EV of <span class="num">$0.07</span> per dollar with ¼ Kelly at <span class="num">3.2%</span> bankroll is modest but disciplined — a small, legitimate contrarian play.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$0.58</span> on Toronto because a <span class="num">231</span>-point ELO gap and superior opponent defensive ratings make them meaningfully undervalued at current market odds.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Toronto <span class="num">55.2%</span> vs Polymarket&#x27;s <span class="num">48.5%</span> — a <span class="num">6.7</span>pp gap that clears calibration noise and signals real mispricing.</li><li class="analysis-bullet">ELO drives this call hard: Toronto carries a <span class="num">231</span>-point ELO advantage, making Washington the clear statistical underdog.</li><li class="analysis-bullet">Toronto also owns a superior defensive net rating edge of <span class="num">7.2</span> points, confirming the ELO signal from a second angle.</li><li class="analysis-bullet">EV of <span class="num">$0.067</span> per dollar with ¼ Kelly at <span class="num">3.2%</span> is a modest but legitimate edge — contrarian, not a screamer.</li><li class="analysis-bullet">Money flow leans Washington at <span class="num">0.4%</span>, meaning the market isn&#x27;t confirming this edge — take the number, not the crowd.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$0.58</span> on Toronto because a <span class="num">6.7</span>pp model edge backed by dominant ELO and defensive ratings makes the Raptors genuinely underpriced on this market.</div>
       </div>
     </div>
   </details>
@@ -670,7 +686,7 @@
           <div class="meta-row"><span>Projected Margin</span><strong>GSW -2.5</strong></div>
           <div class="meta-row"><span>Expected Value</span><strong>$+0.139 / $1</strong></div>
           <div class="meta-row"><span>Kelly Stake</span><strong>6.1% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$198,513</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$216,822</strong></div>
         </div>
         
       </div>
@@ -696,8 +712,8 @@
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Golden State <span class="num">57.4%</span> vs Polymarket&#x27;s <span class="num">43.5%</span> — a <span class="num">13.9</span>pp gap that is signal, not noise.</li><li class="analysis-bullet">ELO strongly favors the Warriors at home; Dallas is underperforming on net rating differential by over <span class="num">6</span> points.</li><li class="analysis-bullet">Golden State&#x27;s opponents are blocking at a high rate (<span class="num">3.9</span>/game), flagging defensive intensity that suits a home stand.</li><li class="analysis-bullet">EV of <span class="num">$0.14</span> per dollar with ¼ Kelly confirms this is a real edge, not a marginal play — market is mispricing the home side.</li><li class="analysis-bullet">Money flow leaning Dallas (<span class="num">87%</span> of order book not on Warriors) means you are fading the crowd, which is exactly what a <span class="num">13.9</span>pp model gap calls for.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Not wagered (injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-<span class="num">39%</span> of expected production)). Model favors Golden State Warriors because the model sees a <span class="num">13.9</span>pp edge the market has completely missed, pricing Dallas as the favorite in what is a Warriors home win.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Golden State <span class="num">57.4%</span> vs Polymarket&#x27;s <span class="num">43.5%</span> — a <span class="num">13.9</span>pp gap that is signal, not noise.</li><li class="analysis-bullet">ELO marks Golden State as the stronger side, and Dallas arrives with weak road production metrics reinforcing the home lean.</li><li class="analysis-bullet">Golden State&#x27;s opponents block at a high rate, suggesting a defensive identity that disrupts Dallas&#x27;s offensive rhythm.</li><li class="analysis-bullet">EV of <span class="num">$0.14</span> per dollar with ¼ Kelly sizing flags this as a real edge, not a marginal one — market is mispricing the home side.</li><li class="analysis-bullet">Money flow (<span class="num">79%</span> leaning Golden State on the order book) contradicts the Polymarket odds, adding structural support to the model.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Not wagered (injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-<span class="num">39%</span> of expected production)). Model favors Golden State because the model&#x27;s <span class="num">13.9</span>pp edge over Polymarket signals a genuine misprice on the home side.</div>
       </div>
     </div>
   </details>
@@ -2081,457 +2097,1077 @@
   <div class="chart-switch">  <!-- fix15.23 chart toggle -->
     <input type="radio" name="chart-sel" id="cs-pnl" checked>
     <input type="radio" name="chart-sel" id="cs-wl">
-    <div class="cs-tabs" role="tablist"><label for="cs-pnl">Net P&amp;L</label><label for="cs-wl">Wins vs Losses</label></div>
+    <input type="radio" name="chart-range" id="cr-7">
+    <input type="radio" name="chart-range" id="cr-30" checked>
+    <input type="radio" name="chart-range" id="cr-all">
+    <div class="cs-bar"><div class="cs-tabs" role="tablist"><label for="cs-pnl">Net P&amp;L</label><label for="cs-wl">Wins vs Losses</label></div><div class="cs-tabs cr-tabs"><label for="cr-7">7D</label><label for="cr-30">30D</label><label for="cr-all">Season</label></div></div>
     <div class="chart-block cs-pane cs-pane-pnl">
       <div class="chart-title">Cumulative Net P&amp;L by Date</div>
-      <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <div class="cr-view cr-v7"><div class="cw-wide"><svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+<defs><clipPath id="pnl-up-0"><rect x="0" y="0" width="960" height="30.0"/></clipPath><clipPath id="pnl-dn-0"><rect x="0" y="30.0" width="960" height="270.0"/></clipPath></defs>
+<line x1="70" y1="30.0" x2="930" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$41.18</text>
+<line x1="70" y1="75.2" x2="930" y2="75.2" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="79.2" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$42.01</text>
+<line x1="70" y1="120.4" x2="930" y2="120.4" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="124.4" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$42.84</text>
+<line x1="70" y1="165.6" x2="930" y2="165.6" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="169.6" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$43.67</text>
+<line x1="70" y1="210.8" x2="930" y2="210.8" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="214.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$44.50</text>
+<line x1="70" y1="256.0" x2="930" y2="256.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="260.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$45.33</text>
+<polygon points="70.0,30.0 70.0,227.3 242.0,228.7 414.0,116.5 586.0,57.3 758.0,102.5 930.0,61.1 930.0,30.0" fill="#5fa777" fill-opacity="0.18" clip-path="url(#pnl-up-0)"/>
+<polygon points="70.0,30.0 70.0,227.3 242.0,228.7 414.0,116.5 586.0,57.3 758.0,102.5 930.0,61.1 930.0,30.0" fill="#c25450" fill-opacity="0.18" clip-path="url(#pnl-dn-0)"/>
+<polyline points="70.0,227.3 242.0,228.7 414.0,116.5 586.0,57.3 758.0,102.5 930.0,61.1" stroke="#f5b942" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<circle cx="70.0" cy="227.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-15: -$44.80</title></circle>
+<circle cx="242.0" cy="228.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-16: -$44.83</title></circle>
+<circle cx="414.0" cy="116.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-18: -$42.77</title></circle>
+<circle cx="586.0" cy="57.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-19: -$41.68</title></circle>
+<circle cx="758.0" cy="102.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-20: -$42.51</title></circle>
+<circle cx="930.0" cy="61.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-21: -$41.75</title></circle>
+<circle cx="242.0" cy="228.7" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="232.0" y="233.7" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">LOW -$44.83</text>
+<circle cx="586.0" cy="57.3" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="586.0" y="45.3" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">HIGH -$41.68</text>
+<circle cx="930.0" cy="61.1" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="930.0" y="49.1" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="700">-$41.75</text>
+<line x1="70.0" y1="256.0" x2="70.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="70.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-15</text>
+<line x1="242.0" y1="256.0" x2="242.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="242.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-16</text>
+<line x1="414.0" y1="256.0" x2="414.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="414.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-18</text>
+<line x1="586.0" y1="256.0" x2="586.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="586.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-19</text>
+<line x1="758.0" y1="256.0" x2="758.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="758.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-20</text>
+<line x1="930.0" y1="256.0" x2="930.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="930.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div><div class="cw-narrow"><svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" class="chart-svg chart-svg-narrow">
+<defs><clipPath id="pnl-up-1"><rect x="0" y="0" width="480" height="30.0"/></clipPath><clipPath id="pnl-dn-1"><rect x="0" y="30.0" width="480" height="310.0"/></clipPath></defs>
+<line x1="80" y1="30.0" x2="452" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$41.18</text>
+<line x1="80" y1="83.2" x2="452" y2="83.2" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="87.2" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$42.01</text>
+<line x1="80" y1="136.4" x2="452" y2="136.4" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="140.4" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$42.84</text>
+<line x1="80" y1="189.6" x2="452" y2="189.6" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="193.6" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$43.67</text>
+<line x1="80" y1="242.8" x2="452" y2="242.8" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="246.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$44.50</text>
+<line x1="80" y1="296.0" x2="452" y2="296.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="300.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$45.33</text>
+<polygon points="80.0,30.0 80.0,262.3 154.4,263.9 228.8,131.8 303.2,62.1 377.6,115.4 452.0,66.6 452.0,30.0" fill="#5fa777" fill-opacity="0.18" clip-path="url(#pnl-up-1)"/>
+<polygon points="80.0,30.0 80.0,262.3 154.4,263.9 228.8,131.8 303.2,62.1 377.6,115.4 452.0,66.6 452.0,30.0" fill="#c25450" fill-opacity="0.18" clip-path="url(#pnl-dn-1)"/>
+<polyline points="80.0,262.3 154.4,263.9 228.8,131.8 303.2,62.1 377.6,115.4 452.0,66.6" stroke="#f5b942" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<circle cx="80.0" cy="262.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-15: -$44.80</title></circle>
+<circle cx="154.4" cy="263.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-16: -$44.83</title></circle>
+<circle cx="228.8" cy="131.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-18: -$42.77</title></circle>
+<circle cx="303.2" cy="62.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-19: -$41.68</title></circle>
+<circle cx="377.6" cy="115.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-20: -$42.51</title></circle>
+<circle cx="452.0" cy="66.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-21: -$41.75</title></circle>
+<circle cx="154.4" cy="263.9" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="154.4" y="287.9" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">LOW -$44.83</text>
+<circle cx="303.2" cy="62.1" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="303.2" y="50.1" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">HIGH -$41.68</text>
+<circle cx="452.0" cy="66.6" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="452.0" y="54.6" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="700">-$41.75</text>
+<line x1="80.0" y1="296.0" x2="80.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="154.4" y1="296.0" x2="154.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="228.8" y1="296.0" x2="228.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="303.2" y1="296.0" x2="303.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="377.6" y1="296.0" x2="377.6" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="452.0" y1="296.0" x2="452.0" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="452.0" y="320.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div></div><div class="cr-view cr-v30"><div class="cw-wide"><svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+<defs><clipPath id="pnl-up-2"><rect x="0" y="0" width="960" height="30.0"/></clipPath><clipPath id="pnl-dn-2"><rect x="0" y="30.0" width="960" height="270.0"/></clipPath></defs>
+<line x1="70" y1="30.0" x2="930" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$5.02</text>
+<line x1="70" y1="75.2" x2="930" y2="75.2" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="79.2" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$14.18</text>
+<line x1="70" y1="120.4" x2="930" y2="120.4" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="124.4" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$23.33</text>
+<line x1="70" y1="165.6" x2="930" y2="165.6" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="169.6" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$32.49</text>
+<line x1="70" y1="210.8" x2="930" y2="210.8" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="214.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$41.64</text>
+<line x1="70" y1="256.0" x2="930" y2="256.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="260.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$50.79</text>
+<polygon points="70.0,30.0 70.0,51.9 107.4,69.4 144.8,95.5 182.2,149.7 219.6,119.6 257.0,185.9 294.3,174.5 331.7,189.2 369.1,174.2 406.5,173.6 443.9,165.1 481.3,202.6 518.7,217.1 556.1,232.5 593.5,234.1 630.9,230.6 668.3,231.5 705.7,224.4 743.0,226.4 780.4,226.5 817.8,216.4 855.2,211.0 892.6,215.1 930.0,211.4 930.0,30.0" fill="#5fa777" fill-opacity="0.18" clip-path="url(#pnl-up-2)"/>
+<polygon points="70.0,30.0 70.0,51.9 107.4,69.4 144.8,95.5 182.2,149.7 219.6,119.6 257.0,185.9 294.3,174.5 331.7,189.2 369.1,174.2 406.5,173.6 443.9,165.1 481.3,202.6 518.7,217.1 556.1,232.5 593.5,234.1 630.9,230.6 668.3,231.5 705.7,224.4 743.0,226.4 780.4,226.5 817.8,216.4 855.2,211.0 892.6,215.1 930.0,211.4 930.0,30.0" fill="#c25450" fill-opacity="0.18" clip-path="url(#pnl-dn-2)"/>
+<polyline points="70.0,51.9 107.4,69.4 144.8,95.5 182.2,149.7 219.6,119.6 257.0,185.9 294.3,174.5 331.7,189.2 369.1,174.2 406.5,173.6 443.9,165.1 481.3,202.6 518.7,217.1 556.1,232.5 593.5,234.1 630.9,230.6 668.3,231.5 705.7,224.4 743.0,226.4 780.4,226.5 817.8,216.4 855.2,211.0 892.6,215.1 930.0,211.4" stroke="#f5b942" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<circle cx="70.0" cy="51.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-23: -$9.45</title></circle>
+<circle cx="107.4" cy="69.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-24: -$13.00</title></circle>
+<circle cx="144.8" cy="95.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-25: -$18.29</title></circle>
+<circle cx="182.2" cy="149.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-27: -$29.26</title></circle>
+<circle cx="219.6" cy="119.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-28: -$23.18</title></circle>
+<circle cx="257.0" cy="185.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-29: -$36.60</title></circle>
+<circle cx="294.3" cy="174.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-30: -$34.29</title></circle>
+<circle cx="331.7" cy="189.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-01: -$37.27</title></circle>
+<circle cx="369.1" cy="174.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-02: -$34.23</title></circle>
+<circle cx="406.5" cy="173.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-03: -$34.12</title></circle>
+<circle cx="443.9" cy="165.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-04: -$32.38</title></circle>
+<circle cx="481.3" cy="202.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-05: -$39.98</title></circle>
+<circle cx="518.7" cy="217.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-06: -$42.92</title></circle>
+<circle cx="556.1" cy="232.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-07: -$46.02</title></circle>
+<circle cx="593.5" cy="234.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-08: -$46.36</title></circle>
+<circle cx="630.9" cy="230.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-10: -$45.64</title></circle>
+<circle cx="668.3" cy="231.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-12: -$45.82</title></circle>
+<circle cx="705.7" cy="224.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-14: -$44.39</title></circle>
+<circle cx="743.0" cy="226.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-15: -$44.80</title></circle>
+<circle cx="780.4" cy="226.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-16: -$44.83</title></circle>
+<circle cx="817.8" cy="216.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-18: -$42.77</title></circle>
+<circle cx="855.2" cy="211.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-19: -$41.68</title></circle>
+<circle cx="892.6" cy="215.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-20: -$42.51</title></circle>
+<circle cx="930.0" cy="211.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-21: -$41.75</title></circle>
+<circle cx="593.5" cy="234.1" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="583.5" y="239.1" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">LOW -$46.36</text>
+<circle cx="70.0" cy="51.9" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="70.0" y="39.9" text-anchor="start" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">HIGH -$9.45</text>
+<circle cx="930.0" cy="211.4" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="930.0" y="199.4" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="700">-$41.75</text>
+<line x1="70.0" y1="256.0" x2="70.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="107.4" y1="256.0" x2="107.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="144.8" y1="256.0" x2="144.8" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="144.8" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-25</text>
+<line x1="182.2" y1="256.0" x2="182.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="219.6" y1="256.0" x2="219.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="257.0" y1="256.0" x2="257.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="294.3" y1="256.0" x2="294.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="331.7" y1="256.0" x2="331.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="369.1" y1="256.0" x2="369.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="406.5" y1="256.0" x2="406.5" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="406.5" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-03</text>
+<line x1="443.9" y1="256.0" x2="443.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="481.3" y1="256.0" x2="481.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="518.7" y1="256.0" x2="518.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="556.1" y1="256.0" x2="556.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="593.5" y1="256.0" x2="593.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="630.9" y1="256.0" x2="630.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="668.3" y1="256.0" x2="668.3" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="668.3" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-12</text>
+<line x1="705.7" y1="256.0" x2="705.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="743.0" y1="256.0" x2="743.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="780.4" y1="256.0" x2="780.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="817.8" y1="256.0" x2="817.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="855.2" y1="256.0" x2="855.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="892.6" y1="256.0" x2="892.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="930.0" y1="256.0" x2="930.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="930.0" y="280.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div><div class="cw-narrow"><svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" class="chart-svg chart-svg-narrow">
+<defs><clipPath id="pnl-up-3"><rect x="0" y="0" width="480" height="30.0"/></clipPath><clipPath id="pnl-dn-3"><rect x="0" y="30.0" width="480" height="310.0"/></clipPath></defs>
+<line x1="80" y1="30.0" x2="452" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$5.02</text>
+<line x1="80" y1="83.2" x2="452" y2="83.2" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="87.2" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$14.18</text>
+<line x1="80" y1="136.4" x2="452" y2="136.4" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="140.4" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$23.33</text>
+<line x1="80" y1="189.6" x2="452" y2="189.6" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="193.6" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$32.49</text>
+<line x1="80" y1="242.8" x2="452" y2="242.8" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="246.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$41.64</text>
+<line x1="80" y1="296.0" x2="452" y2="296.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="300.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$50.79</text>
+<polygon points="80.0,30.0 80.0,55.7 96.2,76.4 112.3,107.1 128.5,170.9 144.7,135.5 160.9,213.5 177.0,200.1 193.2,217.4 209.4,199.7 225.6,199.1 241.7,189.0 257.9,233.2 274.1,250.3 290.3,268.3 306.4,270.3 322.6,266.1 338.8,267.1 355.0,258.8 371.1,261.2 387.3,261.3 403.5,249.4 419.7,243.1 435.8,247.9 452.0,243.5 452.0,30.0" fill="#5fa777" fill-opacity="0.18" clip-path="url(#pnl-up-3)"/>
+<polygon points="80.0,30.0 80.0,55.7 96.2,76.4 112.3,107.1 128.5,170.9 144.7,135.5 160.9,213.5 177.0,200.1 193.2,217.4 209.4,199.7 225.6,199.1 241.7,189.0 257.9,233.2 274.1,250.3 290.3,268.3 306.4,270.3 322.6,266.1 338.8,267.1 355.0,258.8 371.1,261.2 387.3,261.3 403.5,249.4 419.7,243.1 435.8,247.9 452.0,243.5 452.0,30.0" fill="#c25450" fill-opacity="0.18" clip-path="url(#pnl-dn-3)"/>
+<polyline points="80.0,55.7 96.2,76.4 112.3,107.1 128.5,170.9 144.7,135.5 160.9,213.5 177.0,200.1 193.2,217.4 209.4,199.7 225.6,199.1 241.7,189.0 257.9,233.2 274.1,250.3 290.3,268.3 306.4,270.3 322.6,266.1 338.8,267.1 355.0,258.8 371.1,261.2 387.3,261.3 403.5,249.4 419.7,243.1 435.8,247.9 452.0,243.5" stroke="#f5b942" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<circle cx="80.0" cy="55.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-23: -$9.45</title></circle>
+<circle cx="96.2" cy="76.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-24: -$13.00</title></circle>
+<circle cx="112.3" cy="107.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-25: -$18.29</title></circle>
+<circle cx="128.5" cy="170.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-27: -$29.26</title></circle>
+<circle cx="144.7" cy="135.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-28: -$23.18</title></circle>
+<circle cx="160.9" cy="213.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-29: -$36.60</title></circle>
+<circle cx="177.0" cy="200.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-30: -$34.29</title></circle>
+<circle cx="193.2" cy="217.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-01: -$37.27</title></circle>
+<circle cx="209.4" cy="199.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-02: -$34.23</title></circle>
+<circle cx="225.6" cy="199.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-03: -$34.12</title></circle>
+<circle cx="241.7" cy="189.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-04: -$32.38</title></circle>
+<circle cx="257.9" cy="233.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-05: -$39.98</title></circle>
+<circle cx="274.1" cy="250.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-06: -$42.92</title></circle>
+<circle cx="290.3" cy="268.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-07: -$46.02</title></circle>
+<circle cx="306.4" cy="270.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-08: -$46.36</title></circle>
+<circle cx="322.6" cy="266.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-10: -$45.64</title></circle>
+<circle cx="338.8" cy="267.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-12: -$45.82</title></circle>
+<circle cx="355.0" cy="258.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-14: -$44.39</title></circle>
+<circle cx="371.1" cy="261.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-15: -$44.80</title></circle>
+<circle cx="387.3" cy="261.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-16: -$44.83</title></circle>
+<circle cx="403.5" cy="249.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-18: -$42.77</title></circle>
+<circle cx="419.7" cy="243.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-19: -$41.68</title></circle>
+<circle cx="435.8" cy="247.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-20: -$42.51</title></circle>
+<circle cx="452.0" cy="243.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-21: -$41.75</title></circle>
+<circle cx="306.4" cy="270.3" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="296.4" y="275.3" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">LOW -$46.36</text>
+<circle cx="80.0" cy="55.7" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="80.0" y="43.7" text-anchor="start" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">HIGH -$9.45</text>
+<circle cx="452.0" cy="243.5" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="452.0" y="231.5" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="700">-$41.75</text>
+<line x1="80.0" y1="296.0" x2="80.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="96.2" y1="296.0" x2="96.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="112.3" y1="296.0" x2="112.3" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="112.3" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-25</text>
+<line x1="128.5" y1="296.0" x2="128.5" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="144.7" y1="296.0" x2="144.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="160.9" y1="296.0" x2="160.9" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="177.0" y1="296.0" x2="177.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="193.2" y1="296.0" x2="193.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="209.4" y1="296.0" x2="209.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="225.6" y1="296.0" x2="225.6" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="225.6" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-03</text>
+<line x1="241.7" y1="296.0" x2="241.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="257.9" y1="296.0" x2="257.9" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="274.1" y1="296.0" x2="274.1" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="290.3" y1="296.0" x2="290.3" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="306.4" y1="296.0" x2="306.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="322.6" y1="296.0" x2="322.6" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="338.8" y1="296.0" x2="338.8" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="338.8" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-12</text>
+<line x1="355.0" y1="296.0" x2="355.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="371.1" y1="296.0" x2="371.1" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="387.3" y1="296.0" x2="387.3" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="403.5" y1="296.0" x2="403.5" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="419.7" y1="296.0" x2="419.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="435.8" y1="296.0" x2="435.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="452.0" y1="296.0" x2="452.0" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="452.0" y="320.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div></div><div class="cr-view cr-vall"><div class="cw-wide"><svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+<defs><clipPath id="pnl-up-4"><rect x="0" y="0" width="960" height="123.5"/></clipPath><clipPath id="pnl-dn-4"><rect x="0" y="123.5" width="960" height="176.5"/></clipPath></defs>
 <line x1="70" y1="30.0" x2="930" y2="30.0" stroke="#1f2530" stroke-width="1"/>
 <text x="62" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$33.09</text>
-<line x1="70" y1="70.0" x2="930" y2="70.0" stroke="#1f2530" stroke-width="1"/>
-<text x="62" y="74.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$17.10</text>
-<line x1="70" y1="110.0" x2="930" y2="110.0" stroke="#1f2530" stroke-width="1"/>
-<text x="62" y="114.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$1.11</text>
-<line x1="70" y1="150.0" x2="930" y2="150.0" stroke="#1f2530" stroke-width="1"/>
-<text x="62" y="154.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$14.88</text>
-<line x1="70" y1="190.0" x2="930" y2="190.0" stroke="#1f2530" stroke-width="1"/>
-<text x="62" y="194.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$30.87</text>
-<line x1="70" y1="230.0" x2="930" y2="230.0" stroke="#1f2530" stroke-width="1"/>
-<text x="62" y="234.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$46.86</text>
-<line x1="70" y1="112.8" x2="930" y2="112.8" stroke="#5c5851" stroke-width="1" stroke-dasharray="4,4"/>
-<polyline points="70.0,98.2 84.1,73.2 98.2,127.5 112.3,119.2 126.4,87.1 140.5,64.1 154.6,31.3 168.7,73.6 182.8,127.7 196.9,94.5 211.0,115.4 225.1,103.9 239.2,123.2 253.3,104.9 267.4,137.7 281.5,127.0 295.6,119.1 309.7,126.0 323.8,115.8 337.9,135.3 352.0,127.3 366.1,138.8 380.2,154.2 394.3,158.0 408.4,154.9 422.5,152.7 436.6,152.3 450.7,156.5 464.8,166.8 478.9,168.2 493.0,162.8 507.0,160.4 521.1,144.3 535.2,146.9 549.3,150.1 563.4,148.8 577.5,146.2 591.6,124.6 605.7,136.4 619.8,145.3 633.9,158.5 648.0,186.0 662.1,170.7 676.2,204.3 690.3,198.5 704.4,206.0 718.5,198.4 732.6,198.1 746.7,193.8 760.8,212.8 774.9,220.1 789.0,227.9 803.1,228.7 817.2,226.9 831.3,227.4 845.4,223.8 859.5,224.8 873.6,224.9 887.7,219.8 901.8,217.0 915.9,219.1 930.0,217.2" stroke="#f5b942" stroke-width="2.5" fill="none"/>
-<circle cx="70.0" cy="98.2" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="70.0" y="84.2" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$5.81</text>
-<circle cx="84.1" cy="73.2" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="84.1" y="59.2" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$15.82</text>
-<circle cx="98.2" cy="127.5" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="98.2" y="113.5" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$5.87</text>
-<circle cx="112.3" cy="119.2" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="112.3" y="105.2" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$2.55</text>
-<circle cx="126.4" cy="87.1" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="126.4" y="73.1" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$10.26</text>
-<circle cx="140.5" cy="64.1" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="140.5" y="50.1" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$19.47</text>
-<circle cx="154.6" cy="31.3" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="154.6" y="17.3" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$32.59</text>
-<circle cx="168.7" cy="73.6" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="168.7" y="59.6" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$15.66</text>
-<circle cx="182.8" cy="127.7" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="182.8" y="113.7" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$5.97</text>
-<circle cx="196.9" cy="94.5" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="196.9" y="80.5" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$7.29</text>
-<circle cx="211.0" cy="115.4" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="211.0" y="101.4" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$1.03</text>
-<circle cx="225.1" cy="103.9" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="225.1" y="89.9" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$3.54</text>
-<circle cx="239.2" cy="123.2" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="239.2" y="109.2" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$4.15</text>
-<circle cx="253.3" cy="104.9" r="5" fill="#5fa777" stroke="#0a0e14" stroke-width="2"/>
-<text x="253.3" y="90.9" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">+$3.14</text>
-<circle cx="267.4" cy="137.7" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="267.4" y="123.7" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$9.97</text>
-<circle cx="281.5" cy="127.0" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="281.5" y="113.0" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$5.70</text>
-<circle cx="295.6" cy="119.1" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="295.6" y="105.1" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$2.51</text>
-<circle cx="309.7" cy="126.0" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="309.7" y="112.0" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$5.30</text>
-<circle cx="323.8" cy="115.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="323.8" y="101.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$1.21</text>
-<circle cx="337.9" cy="135.3" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="337.9" y="121.3" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$8.99</text>
-<circle cx="352.0" cy="127.3" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="352.0" y="113.3" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$5.80</text>
-<circle cx="366.1" cy="138.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="366.1" y="124.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$10.39</text>
-<circle cx="380.2" cy="154.2" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="380.2" y="140.2" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$16.55</text>
-<circle cx="394.3" cy="158.0" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="394.3" y="144.0" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$18.10</text>
-<circle cx="408.4" cy="154.9" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="408.4" y="140.9" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$16.86</text>
-<circle cx="422.5" cy="152.7" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="422.5" y="138.7" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$15.95</text>
-<circle cx="436.6" cy="152.3" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="436.6" y="138.3" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$15.79</text>
-<circle cx="450.7" cy="156.5" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="450.7" y="142.5" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$17.47</text>
-<circle cx="464.8" cy="166.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="464.8" y="152.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$21.61</text>
-<circle cx="478.9" cy="168.2" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="478.9" y="154.2" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$22.15</text>
-<circle cx="493.0" cy="162.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="493.0" y="148.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$20.01</text>
-<circle cx="507.0" cy="160.4" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="507.0" y="146.4" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$19.04</text>
-<circle cx="521.1" cy="144.3" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="521.1" y="130.3" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$12.62</text>
-<circle cx="535.2" cy="146.9" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="535.2" y="132.9" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$13.66</text>
-<circle cx="549.3" cy="150.1" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="549.3" y="136.1" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$14.93</text>
-<circle cx="563.4" cy="148.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="563.4" y="134.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$14.41</text>
-<circle cx="577.5" cy="146.2" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="577.5" y="132.2" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$13.38</text>
-<circle cx="591.6" cy="124.6" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="591.6" y="110.6" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$4.71</text>
-<circle cx="605.7" cy="136.4" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="605.7" y="122.4" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$9.45</text>
-<circle cx="619.8" cy="145.3" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="619.8" y="131.3" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$13.00</text>
-<circle cx="633.9" cy="158.5" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="633.9" y="144.5" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$18.29</text>
-<circle cx="648.0" cy="186.0" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="648.0" y="172.0" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$29.26</text>
-<circle cx="662.1" cy="170.7" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="662.1" y="156.7" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$23.18</text>
-<circle cx="676.2" cy="204.3" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="676.2" y="190.3" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$36.60</text>
-<circle cx="690.3" cy="198.5" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="690.3" y="184.5" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$34.29</text>
-<circle cx="704.4" cy="206.0" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="704.4" y="192.0" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$37.27</text>
-<circle cx="718.5" cy="198.4" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="718.5" y="184.4" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$34.23</text>
-<circle cx="732.6" cy="198.1" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="732.6" y="184.1" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$34.12</text>
-<circle cx="746.7" cy="193.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="746.7" y="179.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$32.38</text>
-<circle cx="760.8" cy="212.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="760.8" y="198.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$39.98</text>
-<circle cx="774.9" cy="220.1" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="774.9" y="206.1" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$42.92</text>
-<circle cx="789.0" cy="227.9" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="789.0" y="213.9" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$46.02</text>
-<circle cx="803.1" cy="228.7" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="803.1" y="214.7" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$46.36</text>
-<circle cx="817.2" cy="226.9" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="817.2" y="212.9" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$45.64</text>
-<circle cx="831.3" cy="227.4" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="831.3" y="213.4" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$45.82</text>
-<circle cx="845.4" cy="223.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="845.4" y="209.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$44.39</text>
-<circle cx="859.5" cy="224.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="859.5" y="210.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$44.80</text>
-<circle cx="873.6" cy="224.9" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="873.6" y="210.9" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$44.83</text>
-<circle cx="887.7" cy="219.8" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="887.7" y="205.8" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$42.77</text>
-<circle cx="901.8" cy="217.0" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="901.8" y="203.0" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$41.68</text>
-<circle cx="915.9" cy="219.1" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="915.9" y="205.1" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$42.51</text>
-<circle cx="930.0" cy="217.2" r="5" fill="#c25450" stroke="#0a0e14" stroke-width="2"/>
-<text x="930.0" y="203.2" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">-$41.75</text>
-<text x="70.0" y="238.0" transform="rotate(-90 70.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-19</text>
-<text x="84.1" y="238.0" transform="rotate(-90 84.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-21</text>
-<text x="98.2" y="238.0" transform="rotate(-90 98.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-22</text>
-<text x="112.3" y="238.0" transform="rotate(-90 112.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-23</text>
-<text x="126.4" y="238.0" transform="rotate(-90 126.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-24</text>
-<text x="140.5" y="238.0" transform="rotate(-90 140.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-26</text>
-<text x="154.6" y="238.0" transform="rotate(-90 154.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-28</text>
-<text x="168.7" y="238.0" transform="rotate(-90 168.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-30</text>
-<text x="182.8" y="238.0" transform="rotate(-90 182.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">06-08</text>
-<text x="196.9" y="238.0" transform="rotate(-90 196.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">06-10</text>
-<text x="211.0" y="238.0" transform="rotate(-90 211.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-20</text>
-<text x="225.1" y="238.0" transform="rotate(-90 225.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-21</text>
-<text x="239.2" y="238.0" transform="rotate(-90 239.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-23</text>
-<text x="253.3" y="238.0" transform="rotate(-90 253.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-24</text>
-<text x="267.4" y="238.0" transform="rotate(-90 267.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-25</text>
-<text x="281.5" y="238.0" transform="rotate(-90 281.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-26</text>
-<text x="295.6" y="238.0" transform="rotate(-90 295.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-27</text>
-<text x="309.7" y="238.0" transform="rotate(-90 309.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-28</text>
-<text x="323.8" y="238.0" transform="rotate(-90 323.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-29</text>
-<text x="337.9" y="238.0" transform="rotate(-90 337.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-30</text>
-<text x="352.0" y="238.0" transform="rotate(-90 352.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-31</text>
-<text x="366.1" y="238.0" transform="rotate(-90 366.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-01</text>
-<text x="380.2" y="238.0" transform="rotate(-90 380.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-02</text>
-<text x="394.3" y="238.0" transform="rotate(-90 394.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-04</text>
-<text x="408.4" y="238.0" transform="rotate(-90 408.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-06</text>
-<text x="422.5" y="238.0" transform="rotate(-90 422.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-08</text>
-<text x="436.6" y="238.0" transform="rotate(-90 436.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-09</text>
-<text x="450.7" y="238.0" transform="rotate(-90 450.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-10</text>
-<text x="464.8" y="238.0" transform="rotate(-90 464.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-11</text>
-<text x="478.9" y="238.0" transform="rotate(-90 478.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-12</text>
-<text x="493.0" y="238.0" transform="rotate(-90 493.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-13</text>
-<text x="507.0" y="238.0" transform="rotate(-90 507.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-14</text>
-<text x="521.1" y="238.0" transform="rotate(-90 521.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-15</text>
-<text x="535.2" y="238.0" transform="rotate(-90 535.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-16</text>
-<text x="549.3" y="238.0" transform="rotate(-90 549.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-17</text>
-<text x="563.4" y="238.0" transform="rotate(-90 563.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-18</text>
-<text x="577.5" y="238.0" transform="rotate(-90 577.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-20</text>
-<text x="591.6" y="238.0" transform="rotate(-90 591.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-21</text>
-<text x="605.7" y="238.0" transform="rotate(-90 605.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-23</text>
-<text x="619.8" y="238.0" transform="rotate(-90 619.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-24</text>
-<text x="633.9" y="238.0" transform="rotate(-90 633.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-25</text>
-<text x="648.0" y="238.0" transform="rotate(-90 648.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-27</text>
-<text x="662.1" y="238.0" transform="rotate(-90 662.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-28</text>
-<text x="676.2" y="238.0" transform="rotate(-90 676.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-29</text>
-<text x="690.3" y="238.0" transform="rotate(-90 690.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-30</text>
-<text x="704.4" y="238.0" transform="rotate(-90 704.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-01</text>
-<text x="718.5" y="238.0" transform="rotate(-90 718.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-02</text>
-<text x="732.6" y="238.0" transform="rotate(-90 732.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-03</text>
-<text x="746.7" y="238.0" transform="rotate(-90 746.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-04</text>
-<text x="760.8" y="238.0" transform="rotate(-90 760.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-05</text>
-<text x="774.9" y="238.0" transform="rotate(-90 774.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-06</text>
-<text x="789.0" y="238.0" transform="rotate(-90 789.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-07</text>
-<text x="803.1" y="238.0" transform="rotate(-90 803.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-08</text>
-<text x="817.2" y="238.0" transform="rotate(-90 817.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-10</text>
-<text x="831.3" y="238.0" transform="rotate(-90 831.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-12</text>
-<text x="845.4" y="238.0" transform="rotate(-90 845.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-14</text>
-<text x="859.5" y="238.0" transform="rotate(-90 859.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-15</text>
-<text x="873.6" y="238.0" transform="rotate(-90 873.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-16</text>
-<text x="887.7" y="238.0" transform="rotate(-90 887.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-18</text>
-<text x="901.8" y="238.0" transform="rotate(-90 901.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-19</text>
-<text x="915.9" y="238.0" transform="rotate(-90 915.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-20</text>
-<text x="930.0" y="238.0" transform="rotate(-90 930.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-21</text>
-</svg>
+<line x1="70" y1="75.2" x2="930" y2="75.2" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="79.2" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$17.10</text>
+<line x1="70" y1="120.4" x2="930" y2="120.4" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="124.4" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$1.11</text>
+<line x1="70" y1="165.6" x2="930" y2="165.6" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="169.6" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$14.88</text>
+<line x1="70" y1="210.8" x2="930" y2="210.8" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="214.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$30.87</text>
+<line x1="70" y1="256.0" x2="930" y2="256.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="260.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$46.86</text>
+<polygon points="70.0,123.5 70.0,107.1 84.1,78.8 98.2,140.1 112.3,130.7 126.4,94.5 140.5,68.5 154.6,31.4 168.7,79.3 182.8,140.4 196.9,102.9 211.0,126.5 225.1,113.5 239.2,135.3 253.3,114.7 267.4,151.7 281.5,139.7 295.6,130.6 309.7,138.5 323.8,126.9 337.9,148.9 352.0,139.9 366.1,152.9 380.2,170.3 394.3,174.7 408.4,171.2 422.5,168.6 436.6,168.2 450.7,172.9 464.8,184.6 478.9,186.1 493.0,180.1 507.0,177.4 521.1,159.2 535.2,162.1 549.3,165.7 563.4,164.3 577.5,161.4 591.6,136.8 605.7,150.3 619.8,160.3 633.9,175.2 648.0,206.2 662.1,189.0 676.2,227.0 690.3,220.4 704.4,228.9 718.5,220.3 732.6,220.0 746.7,215.1 760.8,236.6 774.9,244.9 789.0,253.6 803.1,254.6 817.2,252.6 831.3,253.1 845.4,249.0 859.5,250.2 873.6,250.2 887.7,244.4 901.8,241.4 915.9,243.7 930.0,241.6 930.0,123.5" fill="#5fa777" fill-opacity="0.18" clip-path="url(#pnl-up-4)"/>
+<polygon points="70.0,123.5 70.0,107.1 84.1,78.8 98.2,140.1 112.3,130.7 126.4,94.5 140.5,68.5 154.6,31.4 168.7,79.3 182.8,140.4 196.9,102.9 211.0,126.5 225.1,113.5 239.2,135.3 253.3,114.7 267.4,151.7 281.5,139.7 295.6,130.6 309.7,138.5 323.8,126.9 337.9,148.9 352.0,139.9 366.1,152.9 380.2,170.3 394.3,174.7 408.4,171.2 422.5,168.6 436.6,168.2 450.7,172.9 464.8,184.6 478.9,186.1 493.0,180.1 507.0,177.4 521.1,159.2 535.2,162.1 549.3,165.7 563.4,164.3 577.5,161.4 591.6,136.8 605.7,150.3 619.8,160.3 633.9,175.2 648.0,206.2 662.1,189.0 676.2,227.0 690.3,220.4 704.4,228.9 718.5,220.3 732.6,220.0 746.7,215.1 760.8,236.6 774.9,244.9 789.0,253.6 803.1,254.6 817.2,252.6 831.3,253.1 845.4,249.0 859.5,250.2 873.6,250.2 887.7,244.4 901.8,241.4 915.9,243.7 930.0,241.6 930.0,123.5" fill="#c25450" fill-opacity="0.18" clip-path="url(#pnl-dn-4)"/>
+<line x1="70" y1="123.5" x2="930" y2="123.5" stroke="#8a857a" stroke-width="1.5"/>
+<text x="930" y="117.5" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" fill="#8a857a">BREAK EVEN</text>
+<polyline points="70.0,107.1 84.1,78.8 98.2,140.1 112.3,130.7 126.4,94.5 140.5,68.5 154.6,31.4 168.7,79.3 182.8,140.4 196.9,102.9 211.0,126.5 225.1,113.5 239.2,135.3 253.3,114.7 267.4,151.7 281.5,139.7 295.6,130.6 309.7,138.5 323.8,126.9 337.9,148.9 352.0,139.9 366.1,152.9 380.2,170.3 394.3,174.7 408.4,171.2 422.5,168.6 436.6,168.2 450.7,172.9 464.8,184.6 478.9,186.1 493.0,180.1 507.0,177.4 521.1,159.2 535.2,162.1 549.3,165.7 563.4,164.3 577.5,161.4 591.6,136.8 605.7,150.3 619.8,160.3 633.9,175.2 648.0,206.2 662.1,189.0 676.2,227.0 690.3,220.4 704.4,228.9 718.5,220.3 732.6,220.0 746.7,215.1 760.8,236.6 774.9,244.9 789.0,253.6 803.1,254.6 817.2,252.6 831.3,253.1 845.4,249.0 859.5,250.2 873.6,250.2 887.7,244.4 901.8,241.4 915.9,243.7 930.0,241.6" stroke="#f5b942" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<circle cx="70.0" cy="107.1" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-19: +$5.81</title></circle>
+<circle cx="84.1" cy="78.8" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-21: +$15.82</title></circle>
+<circle cx="98.2" cy="140.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-22: -$5.87</title></circle>
+<circle cx="112.3" cy="130.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-23: -$2.55</title></circle>
+<circle cx="126.4" cy="94.5" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-24: +$10.26</title></circle>
+<circle cx="140.5" cy="68.5" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-26: +$19.47</title></circle>
+<circle cx="154.6" cy="31.4" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-28: +$32.59</title></circle>
+<circle cx="168.7" cy="79.3" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-30: +$15.66</title></circle>
+<circle cx="182.8" cy="140.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-06-08: -$5.97</title></circle>
+<circle cx="196.9" cy="102.9" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-06-10: +$7.29</title></circle>
+<circle cx="211.0" cy="126.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-20: -$1.03</title></circle>
+<circle cx="225.1" cy="113.5" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-21: +$3.54</title></circle>
+<circle cx="239.2" cy="135.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-23: -$4.15</title></circle>
+<circle cx="253.3" cy="114.7" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-24: +$3.14</title></circle>
+<circle cx="267.4" cy="151.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-25: -$9.97</title></circle>
+<circle cx="281.5" cy="139.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-26: -$5.70</title></circle>
+<circle cx="295.6" cy="130.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-27: -$2.51</title></circle>
+<circle cx="309.7" cy="138.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-28: -$5.30</title></circle>
+<circle cx="323.8" cy="126.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-29: -$1.21</title></circle>
+<circle cx="337.9" cy="148.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-30: -$8.99</title></circle>
+<circle cx="352.0" cy="139.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-31: -$5.80</title></circle>
+<circle cx="366.1" cy="152.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-01: -$10.39</title></circle>
+<circle cx="380.2" cy="170.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-02: -$16.55</title></circle>
+<circle cx="394.3" cy="174.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-04: -$18.10</title></circle>
+<circle cx="408.4" cy="171.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-06: -$16.86</title></circle>
+<circle cx="422.5" cy="168.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-08: -$15.95</title></circle>
+<circle cx="436.6" cy="168.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-09: -$15.79</title></circle>
+<circle cx="450.7" cy="172.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-10: -$17.47</title></circle>
+<circle cx="464.8" cy="184.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-11: -$21.61</title></circle>
+<circle cx="478.9" cy="186.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-12: -$22.15</title></circle>
+<circle cx="493.0" cy="180.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-13: -$20.01</title></circle>
+<circle cx="507.0" cy="177.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-14: -$19.04</title></circle>
+<circle cx="521.1" cy="159.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-15: -$12.62</title></circle>
+<circle cx="535.2" cy="162.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-16: -$13.66</title></circle>
+<circle cx="549.3" cy="165.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-17: -$14.93</title></circle>
+<circle cx="563.4" cy="164.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-18: -$14.41</title></circle>
+<circle cx="577.5" cy="161.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-20: -$13.38</title></circle>
+<circle cx="591.6" cy="136.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-21: -$4.71</title></circle>
+<circle cx="605.7" cy="150.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-23: -$9.45</title></circle>
+<circle cx="619.8" cy="160.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-24: -$13.00</title></circle>
+<circle cx="633.9" cy="175.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-25: -$18.29</title></circle>
+<circle cx="648.0" cy="206.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-27: -$29.26</title></circle>
+<circle cx="662.1" cy="189.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-28: -$23.18</title></circle>
+<circle cx="676.2" cy="227.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-29: -$36.60</title></circle>
+<circle cx="690.3" cy="220.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-30: -$34.29</title></circle>
+<circle cx="704.4" cy="228.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-01: -$37.27</title></circle>
+<circle cx="718.5" cy="220.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-02: -$34.23</title></circle>
+<circle cx="732.6" cy="220.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-03: -$34.12</title></circle>
+<circle cx="746.7" cy="215.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-04: -$32.38</title></circle>
+<circle cx="760.8" cy="236.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-05: -$39.98</title></circle>
+<circle cx="774.9" cy="244.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-06: -$42.92</title></circle>
+<circle cx="789.0" cy="253.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-07: -$46.02</title></circle>
+<circle cx="803.1" cy="254.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-08: -$46.36</title></circle>
+<circle cx="817.2" cy="252.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-10: -$45.64</title></circle>
+<circle cx="831.3" cy="253.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-12: -$45.82</title></circle>
+<circle cx="845.4" cy="249.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-14: -$44.39</title></circle>
+<circle cx="859.5" cy="250.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-15: -$44.80</title></circle>
+<circle cx="873.6" cy="250.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-16: -$44.83</title></circle>
+<circle cx="887.7" cy="244.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-18: -$42.77</title></circle>
+<circle cx="901.8" cy="241.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-19: -$41.68</title></circle>
+<circle cx="915.9" cy="243.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-20: -$42.51</title></circle>
+<circle cx="930.0" cy="241.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-21: -$41.75</title></circle>
+<circle cx="803.1" cy="254.6" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="793.1" y="259.6" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">LOW -$46.36</text>
+<circle cx="154.6" cy="31.4" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="154.6" y="19.4" text-anchor="middle" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">HIGH +$32.59</text>
+<circle cx="930.0" cy="241.6" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="930.0" y="229.6" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="700">-$41.75</text>
+<line x1="70.0" y1="256.0" x2="70.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="84.1" y1="256.0" x2="84.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="98.2" y1="256.0" x2="98.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="112.3" y1="256.0" x2="112.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="126.4" y1="256.0" x2="126.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="140.5" y1="256.0" x2="140.5" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="140.5" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">05-26</text>
+<line x1="154.6" y1="256.0" x2="154.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="168.7" y1="256.0" x2="168.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="182.8" y1="256.0" x2="182.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="196.9" y1="256.0" x2="196.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="211.0" y1="256.0" x2="211.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="225.1" y1="256.0" x2="225.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="239.2" y1="256.0" x2="239.2" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="239.2" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">10-23</text>
+<line x1="253.3" y1="256.0" x2="253.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="267.4" y1="256.0" x2="267.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="281.5" y1="256.0" x2="281.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="295.6" y1="256.0" x2="295.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="309.7" y1="256.0" x2="309.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="323.8" y1="256.0" x2="323.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="337.9" y1="256.0" x2="337.9" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="337.9" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">10-30</text>
+<line x1="352.0" y1="256.0" x2="352.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="366.1" y1="256.0" x2="366.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="380.2" y1="256.0" x2="380.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="394.3" y1="256.0" x2="394.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="408.4" y1="256.0" x2="408.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="422.5" y1="256.0" x2="422.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="436.6" y1="256.0" x2="436.6" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="436.6" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-09</text>
+<line x1="450.7" y1="256.0" x2="450.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="464.8" y1="256.0" x2="464.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="478.9" y1="256.0" x2="478.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="493.0" y1="256.0" x2="493.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="507.0" y1="256.0" x2="507.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="521.1" y1="256.0" x2="521.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="535.2" y1="256.0" x2="535.2" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="535.2" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-16</text>
+<line x1="549.3" y1="256.0" x2="549.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="563.4" y1="256.0" x2="563.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="577.5" y1="256.0" x2="577.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="591.6" y1="256.0" x2="591.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="605.7" y1="256.0" x2="605.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="619.8" y1="256.0" x2="619.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="633.9" y1="256.0" x2="633.9" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="633.9" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-25</text>
+<line x1="648.0" y1="256.0" x2="648.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="662.1" y1="256.0" x2="662.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="676.2" y1="256.0" x2="676.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="690.3" y1="256.0" x2="690.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="704.4" y1="256.0" x2="704.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="718.5" y1="256.0" x2="718.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="732.6" y1="256.0" x2="732.6" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="732.6" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-03</text>
+<line x1="746.7" y1="256.0" x2="746.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="760.8" y1="256.0" x2="760.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="774.9" y1="256.0" x2="774.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="789.0" y1="256.0" x2="789.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="803.1" y1="256.0" x2="803.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="817.2" y1="256.0" x2="817.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="831.3" y1="256.0" x2="831.3" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="831.3" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-12</text>
+<line x1="845.4" y1="256.0" x2="845.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="859.5" y1="256.0" x2="859.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="873.6" y1="256.0" x2="873.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="887.7" y1="256.0" x2="887.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="901.8" y1="256.0" x2="901.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="915.9" y1="256.0" x2="915.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="930.0" y1="256.0" x2="930.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="930.0" y="280.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div><div class="cw-narrow"><svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" class="chart-svg chart-svg-narrow">
+<defs><clipPath id="pnl-up-5"><rect x="0" y="0" width="480" height="140.1"/></clipPath><clipPath id="pnl-dn-5"><rect x="0" y="140.1" width="480" height="199.9"/></clipPath></defs>
+<line x1="80" y1="30.0" x2="452" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$33.09</text>
+<line x1="80" y1="83.2" x2="452" y2="83.2" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="87.2" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$17.10</text>
+<line x1="80" y1="136.4" x2="452" y2="136.4" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="140.4" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">+$1.11</text>
+<line x1="80" y1="189.6" x2="452" y2="189.6" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="193.6" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$14.88</text>
+<line x1="80" y1="242.8" x2="452" y2="242.8" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="246.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$30.87</text>
+<line x1="80" y1="296.0" x2="452" y2="296.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="300.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">-$46.86</text>
+<polygon points="80.0,140.1 80.0,120.8 86.1,87.5 92.2,159.6 98.3,148.6 104.4,106.0 110.5,75.3 116.6,31.7 122.7,88.0 128.8,159.9 134.9,115.8 141.0,143.5 147.1,128.3 153.2,153.9 159.3,129.6 165.4,173.3 171.5,159.1 177.6,148.4 183.7,157.7 189.8,144.1 195.9,170.0 202.0,159.4 208.1,174.6 214.2,195.1 220.3,200.3 226.4,196.2 232.5,193.1 238.6,192.6 244.7,198.2 250.8,212.0 256.9,213.8 263.0,206.6 269.0,203.4 275.1,182.1 281.2,185.5 287.3,189.7 293.4,188.0 299.5,184.6 305.6,155.8 311.7,171.5 317.8,183.3 323.9,200.9 330.0,237.4 336.1,217.2 342.2,261.8 348.3,254.2 354.4,264.1 360.5,254.0 366.6,253.6 372.7,247.8 378.8,273.1 384.9,282.9 391.0,293.2 397.1,294.3 403.2,291.9 409.3,292.5 415.4,287.8 421.5,289.1 427.6,289.2 433.7,282.4 439.8,278.8 445.9,281.5 452.0,279.0 452.0,140.1" fill="#5fa777" fill-opacity="0.18" clip-path="url(#pnl-up-5)"/>
+<polygon points="80.0,140.1 80.0,120.8 86.1,87.5 92.2,159.6 98.3,148.6 104.4,106.0 110.5,75.3 116.6,31.7 122.7,88.0 128.8,159.9 134.9,115.8 141.0,143.5 147.1,128.3 153.2,153.9 159.3,129.6 165.4,173.3 171.5,159.1 177.6,148.4 183.7,157.7 189.8,144.1 195.9,170.0 202.0,159.4 208.1,174.6 214.2,195.1 220.3,200.3 226.4,196.2 232.5,193.1 238.6,192.6 244.7,198.2 250.8,212.0 256.9,213.8 263.0,206.6 269.0,203.4 275.1,182.1 281.2,185.5 287.3,189.7 293.4,188.0 299.5,184.6 305.6,155.8 311.7,171.5 317.8,183.3 323.9,200.9 330.0,237.4 336.1,217.2 342.2,261.8 348.3,254.2 354.4,264.1 360.5,254.0 366.6,253.6 372.7,247.8 378.8,273.1 384.9,282.9 391.0,293.2 397.1,294.3 403.2,291.9 409.3,292.5 415.4,287.8 421.5,289.1 427.6,289.2 433.7,282.4 439.8,278.8 445.9,281.5 452.0,279.0 452.0,140.1" fill="#c25450" fill-opacity="0.18" clip-path="url(#pnl-dn-5)"/>
+<line x1="80" y1="140.1" x2="452" y2="140.1" stroke="#8a857a" stroke-width="1.5"/>
+<text x="452" y="134.1" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" fill="#8a857a">BREAK EVEN</text>
+<polyline points="80.0,120.8 86.1,87.5 92.2,159.6 98.3,148.6 104.4,106.0 110.5,75.3 116.6,31.7 122.7,88.0 128.8,159.9 134.9,115.8 141.0,143.5 147.1,128.3 153.2,153.9 159.3,129.6 165.4,173.3 171.5,159.1 177.6,148.4 183.7,157.7 189.8,144.1 195.9,170.0 202.0,159.4 208.1,174.6 214.2,195.1 220.3,200.3 226.4,196.2 232.5,193.1 238.6,192.6 244.7,198.2 250.8,212.0 256.9,213.8 263.0,206.6 269.0,203.4 275.1,182.1 281.2,185.5 287.3,189.7 293.4,188.0 299.5,184.6 305.6,155.8 311.7,171.5 317.8,183.3 323.9,200.9 330.0,237.4 336.1,217.2 342.2,261.8 348.3,254.2 354.4,264.1 360.5,254.0 366.6,253.6 372.7,247.8 378.8,273.1 384.9,282.9 391.0,293.2 397.1,294.3 403.2,291.9 409.3,292.5 415.4,287.8 421.5,289.1 427.6,289.2 433.7,282.4 439.8,278.8 445.9,281.5 452.0,279.0" stroke="#f5b942" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<circle cx="80.0" cy="120.8" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-19: +$5.81</title></circle>
+<circle cx="86.1" cy="87.5" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-21: +$15.82</title></circle>
+<circle cx="92.2" cy="159.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-22: -$5.87</title></circle>
+<circle cx="98.3" cy="148.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-23: -$2.55</title></circle>
+<circle cx="104.4" cy="106.0" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-24: +$10.26</title></circle>
+<circle cx="110.5" cy="75.3" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-26: +$19.47</title></circle>
+<circle cx="116.6" cy="31.7" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-28: +$32.59</title></circle>
+<circle cx="122.7" cy="88.0" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-05-30: +$15.66</title></circle>
+<circle cx="128.8" cy="159.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-06-08: -$5.97</title></circle>
+<circle cx="134.9" cy="115.8" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-06-10: +$7.29</title></circle>
+<circle cx="141.0" cy="143.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-20: -$1.03</title></circle>
+<circle cx="147.1" cy="128.3" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-21: +$3.54</title></circle>
+<circle cx="153.2" cy="153.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-23: -$4.15</title></circle>
+<circle cx="159.3" cy="129.6" r="3.5" fill="#5fa777" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-24: +$3.14</title></circle>
+<circle cx="165.4" cy="173.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-25: -$9.97</title></circle>
+<circle cx="171.5" cy="159.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-26: -$5.70</title></circle>
+<circle cx="177.6" cy="148.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-27: -$2.51</title></circle>
+<circle cx="183.7" cy="157.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-28: -$5.30</title></circle>
+<circle cx="189.8" cy="144.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-29: -$1.21</title></circle>
+<circle cx="195.9" cy="170.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-30: -$8.99</title></circle>
+<circle cx="202.0" cy="159.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-10-31: -$5.80</title></circle>
+<circle cx="208.1" cy="174.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-01: -$10.39</title></circle>
+<circle cx="214.2" cy="195.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-02: -$16.55</title></circle>
+<circle cx="220.3" cy="200.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-04: -$18.10</title></circle>
+<circle cx="226.4" cy="196.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-06: -$16.86</title></circle>
+<circle cx="232.5" cy="193.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-08: -$15.95</title></circle>
+<circle cx="238.6" cy="192.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-09: -$15.79</title></circle>
+<circle cx="244.7" cy="198.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-10: -$17.47</title></circle>
+<circle cx="250.8" cy="212.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-11: -$21.61</title></circle>
+<circle cx="256.9" cy="213.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-12: -$22.15</title></circle>
+<circle cx="263.0" cy="206.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-13: -$20.01</title></circle>
+<circle cx="269.0" cy="203.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-14: -$19.04</title></circle>
+<circle cx="275.1" cy="182.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-15: -$12.62</title></circle>
+<circle cx="281.2" cy="185.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-16: -$13.66</title></circle>
+<circle cx="287.3" cy="189.7" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-17: -$14.93</title></circle>
+<circle cx="293.4" cy="188.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-18: -$14.41</title></circle>
+<circle cx="299.5" cy="184.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-20: -$13.38</title></circle>
+<circle cx="305.6" cy="155.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-21: -$4.71</title></circle>
+<circle cx="311.7" cy="171.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-23: -$9.45</title></circle>
+<circle cx="317.8" cy="183.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-24: -$13.00</title></circle>
+<circle cx="323.9" cy="200.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-25: -$18.29</title></circle>
+<circle cx="330.0" cy="237.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-27: -$29.26</title></circle>
+<circle cx="336.1" cy="217.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-28: -$23.18</title></circle>
+<circle cx="342.2" cy="261.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-29: -$36.60</title></circle>
+<circle cx="348.3" cy="254.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-11-30: -$34.29</title></circle>
+<circle cx="354.4" cy="264.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-01: -$37.27</title></circle>
+<circle cx="360.5" cy="254.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-02: -$34.23</title></circle>
+<circle cx="366.6" cy="253.6" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-03: -$34.12</title></circle>
+<circle cx="372.7" cy="247.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-04: -$32.38</title></circle>
+<circle cx="378.8" cy="273.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-05: -$39.98</title></circle>
+<circle cx="384.9" cy="282.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-06: -$42.92</title></circle>
+<circle cx="391.0" cy="293.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-07: -$46.02</title></circle>
+<circle cx="397.1" cy="294.3" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-08: -$46.36</title></circle>
+<circle cx="403.2" cy="291.9" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-10: -$45.64</title></circle>
+<circle cx="409.3" cy="292.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-12: -$45.82</title></circle>
+<circle cx="415.4" cy="287.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-14: -$44.39</title></circle>
+<circle cx="421.5" cy="289.1" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-15: -$44.80</title></circle>
+<circle cx="427.6" cy="289.2" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-16: -$44.83</title></circle>
+<circle cx="433.7" cy="282.4" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-18: -$42.77</title></circle>
+<circle cx="439.8" cy="278.8" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-19: -$41.68</title></circle>
+<circle cx="445.9" cy="281.5" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-20: -$42.51</title></circle>
+<circle cx="452.0" cy="279.0" r="3.5" fill="#c25450" stroke="#0a0e14" stroke-width="1.5"><title>2026-12-21: -$41.75</title></circle>
+<circle cx="397.1" cy="294.3" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="387.1" y="299.3" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">LOW -$46.36</text>
+<circle cx="116.6" cy="31.7" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="116.6" y="19.7" text-anchor="start" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="500">HIGH +$32.59</text>
+<circle cx="452.0" cy="279.0" r="5.5" fill="none" stroke="#f5b942" stroke-width="1.5"/>
+<text x="452.0" y="267.0" text-anchor="end" font-family="Atkinson Hyperlegible, Fraunces, Georgia, sans-serif" font-size="15" fill="#e6e1d6" font-weight="700">-$41.75</text>
+<line x1="80.0" y1="296.0" x2="80.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="86.1" y1="296.0" x2="86.1" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="92.2" y1="296.0" x2="92.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="98.3" y1="296.0" x2="98.3" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="104.4" y1="296.0" x2="104.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="110.5" y1="296.0" x2="110.5" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="116.6" y1="296.0" x2="116.6" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="122.7" y1="296.0" x2="122.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="128.8" y1="296.0" x2="128.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="134.9" y1="296.0" x2="134.9" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="141.0" y1="296.0" x2="141.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="147.1" y1="296.0" x2="147.1" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="153.2" y1="296.0" x2="153.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="159.3" y1="296.0" x2="159.3" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="165.4" y1="296.0" x2="165.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="171.5" y1="296.0" x2="171.5" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="177.6" y1="296.0" x2="177.6" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="183.7" y1="296.0" x2="183.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="189.8" y1="296.0" x2="189.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="195.9" y1="296.0" x2="195.9" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="195.9" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">10-30</text>
+<line x1="202.0" y1="296.0" x2="202.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="208.1" y1="296.0" x2="208.1" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="214.2" y1="296.0" x2="214.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="220.3" y1="296.0" x2="220.3" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="226.4" y1="296.0" x2="226.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="232.5" y1="296.0" x2="232.5" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="238.6" y1="296.0" x2="238.6" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="244.7" y1="296.0" x2="244.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="250.8" y1="296.0" x2="250.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="256.9" y1="296.0" x2="256.9" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="263.0" y1="296.0" x2="263.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="269.0" y1="296.0" x2="269.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="275.1" y1="296.0" x2="275.1" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="281.2" y1="296.0" x2="281.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="287.3" y1="296.0" x2="287.3" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="293.4" y1="296.0" x2="293.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="299.5" y1="296.0" x2="299.5" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="305.6" y1="296.0" x2="305.6" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="311.7" y1="296.0" x2="311.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="317.8" y1="296.0" x2="317.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="323.9" y1="296.0" x2="323.9" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="323.9" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-25</text>
+<line x1="330.0" y1="296.0" x2="330.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="336.1" y1="296.0" x2="336.1" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="342.2" y1="296.0" x2="342.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="348.3" y1="296.0" x2="348.3" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="354.4" y1="296.0" x2="354.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="360.5" y1="296.0" x2="360.5" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="366.6" y1="296.0" x2="366.6" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="372.7" y1="296.0" x2="372.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="378.8" y1="296.0" x2="378.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="384.9" y1="296.0" x2="384.9" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="391.0" y1="296.0" x2="391.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="397.1" y1="296.0" x2="397.1" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="403.2" y1="296.0" x2="403.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="409.3" y1="296.0" x2="409.3" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="415.4" y1="296.0" x2="415.4" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="421.5" y1="296.0" x2="421.5" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="427.6" y1="296.0" x2="427.6" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="433.7" y1="296.0" x2="433.7" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="439.8" y1="296.0" x2="439.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="445.9" y1="296.0" x2="445.9" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="452.0" y1="296.0" x2="452.0" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="452.0" y="320.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div></div>
     </div>
     <div class="chart-block cs-pane cs-pane-wl">
       <div class="chart-title">Daily Wins vs Losses</div>
-      <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
-<line x1="70" y1="230.0" x2="930" y2="230.0" stroke="#1f2530" stroke-width="1"/>
-<text x="62" y="234.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">0</text>
-<line x1="70" y1="163.3" x2="930" y2="163.3" stroke="#1f2530" stroke-width="1"/>
-<text x="62" y="167.3" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">1</text>
-<line x1="70" y1="96.7" x2="930" y2="96.7" stroke="#1f2530" stroke-width="1"/>
-<text x="62" y="100.7" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">2</text>
+      <div class="cr-view cr-v7"><div class="cw-wide"><svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+<line x1="70" y1="256.0" x2="930" y2="256.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="260.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">0</text>
+<line x1="70" y1="143.0" x2="930" y2="143.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="147.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">1</text>
+<line x1="70" y1="30.0" x2="930" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">2</text>
+<rect x="144.7" y="143.0" width="40.0" height="113.0" fill="#c25450"><title>2026-12-15: 0W-1L</title></rect>
+<rect x="242.0" y="143.0" width="40.0" height="113.0" fill="#5fa777"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="288.0" y="143.0" width="40.0" height="113.0" fill="#c25450"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="385.3" y="143.0" width="40.0" height="113.0" fill="#5fa777"><title>2026-12-18: 1W-0L</title></rect>
+<rect x="528.7" y="30.0" width="40.0" height="226.0" fill="#5fa777"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="574.7" y="143.0" width="40.0" height="113.0" fill="#c25450"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="718.0" y="143.0" width="40.0" height="113.0" fill="#c25450"><title>2026-12-20: 0W-1L</title></rect>
+<rect x="815.3" y="143.0" width="40.0" height="113.0" fill="#5fa777"><title>2026-12-21: 1W-0L</title></rect>
+<line x1="70" y1="256" x2="930" y2="256" stroke="#2a3140" stroke-width="1"/>
+<line x1="141.7" y1="256.0" x2="141.7" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="141.7" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-15</text>
+<line x1="285.0" y1="256.0" x2="285.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="285.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-16</text>
+<line x1="428.3" y1="256.0" x2="428.3" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="428.3" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-18</text>
+<line x1="571.7" y1="256.0" x2="571.7" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="571.7" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-19</text>
+<line x1="715.0" y1="256.0" x2="715.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="715.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-20</text>
+<line x1="858.3" y1="256.0" x2="858.3" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="858.3" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div><div class="cw-narrow"><svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" class="chart-svg chart-svg-narrow">
+<line x1="80" y1="296.0" x2="452" y2="296.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="300.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">0</text>
+<line x1="80" y1="163.0" x2="452" y2="163.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="167.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">1</text>
+<line x1="80" y1="30.0" x2="452" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">2</text>
+<rect x="112.6" y="163.0" width="21.7" height="133.0" fill="#c25450"><title>2026-12-15: 0W-1L</title></rect>
+<rect x="149.7" y="163.0" width="21.7" height="133.0" fill="#5fa777"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="174.6" y="163.0" width="21.7" height="133.0" fill="#c25450"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="211.7" y="163.0" width="21.7" height="133.0" fill="#5fa777"><title>2026-12-18: 1W-0L</title></rect>
+<rect x="273.7" y="30.0" width="21.7" height="266.0" fill="#5fa777"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="298.6" y="163.0" width="21.7" height="133.0" fill="#c25450"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="360.6" y="163.0" width="21.7" height="133.0" fill="#c25450"><title>2026-12-20: 0W-1L</title></rect>
+<rect x="397.7" y="163.0" width="21.7" height="133.0" fill="#5fa777"><title>2026-12-21: 1W-0L</title></rect>
+<line x1="80" y1="296" x2="452" y2="296" stroke="#2a3140" stroke-width="1"/>
+<line x1="111.0" y1="296.0" x2="111.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="173.0" y1="296.0" x2="173.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="235.0" y1="296.0" x2="235.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="297.0" y1="296.0" x2="297.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="359.0" y1="296.0" x2="359.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="421.0" y1="296.0" x2="421.0" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="421.0" y="320.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div></div><div class="cr-view cr-v30"><div class="cw-wide"><svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+<line x1="70" y1="256.0" x2="930" y2="256.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="260.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">0</text>
+<line x1="70" y1="180.7" x2="930" y2="180.7" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="184.7" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">1</text>
+<line x1="70" y1="105.3" x2="930" y2="105.3" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="109.3" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">2</text>
 <line x1="70" y1="30.0" x2="930" y2="30.0" stroke="#1f2530" stroke-width="1"/>
 <text x="62" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">3</text>
-<rect x="71.7" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="74.1" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="76.9" y="238.0" transform="rotate(-90 76.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-19</text>
-<rect x="85.6" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="88.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="90.8" y="238.0" transform="rotate(-90 90.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-21</text>
-<rect x="105.0" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="107.5" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="104.7" y="238.0" transform="rotate(-90 104.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-22</text>
-<rect x="113.3" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="115.8" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="118.5" y="238.0" transform="rotate(-90 118.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-23</text>
-<rect x="127.2" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="129.6" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="132.4" y="238.0" transform="rotate(-90 132.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-24</text>
-<rect x="141.1" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="143.5" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="146.3" y="238.0" transform="rotate(-90 146.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-26</text>
-<rect x="154.9" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="157.4" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="160.2" y="238.0" transform="rotate(-90 160.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-28</text>
-<rect x="174.4" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="176.8" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="174.0" y="238.0" transform="rotate(-90 174.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">05-30</text>
-<rect x="188.3" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="190.7" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="187.9" y="238.0" transform="rotate(-90 187.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">06-08</text>
-<rect x="196.6" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="199.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="201.8" y="238.0" transform="rotate(-90 201.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">06-10</text>
-<rect x="216.0" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="218.4" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="215.6" y="238.0" transform="rotate(-90 215.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-20</text>
-<rect x="224.3" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="226.7" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="229.9" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="232.3" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="229.5" y="238.0" transform="rotate(-90 229.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-21</text>
-<rect x="243.8" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="246.2" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="243.4" y="238.0" transform="rotate(-90 243.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-23</text>
-<rect x="252.0" y="96.7" width="4.9" height="133.3" fill="#5fa777"/>
-<text x="254.5" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">2</text>
-<text x="257.3" y="238.0" transform="rotate(-90 257.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-24</text>
-<rect x="271.5" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="273.9" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="271.1" y="238.0" transform="rotate(-90 271.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-25</text>
-<rect x="279.8" y="96.7" width="4.9" height="133.3" fill="#5fa777"/>
-<text x="282.2" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">2</text>
-<text x="285.0" y="238.0" transform="rotate(-90 285.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-26</text>
-<rect x="293.7" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="296.1" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="298.9" y="238.0" transform="rotate(-90 298.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-27</text>
-<rect x="307.5" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="310.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="313.1" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="315.5" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="312.7" y="238.0" transform="rotate(-90 312.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-28</text>
-<rect x="321.4" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="323.8" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="326.6" y="238.0" transform="rotate(-90 326.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-29</text>
-<rect x="340.8" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="343.3" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="340.5" y="238.0" transform="rotate(-90 340.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-30</text>
-<rect x="349.1" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="351.6" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="354.7" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="357.1" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="354.4" y="238.0" transform="rotate(-90 354.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">10-31</text>
-<rect x="368.6" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="371.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="368.2" y="238.0" transform="rotate(-90 368.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-01</text>
-<rect x="382.5" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="384.9" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="382.1" y="238.0" transform="rotate(-90 382.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-02</text>
-<rect x="390.7" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="393.2" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="396.3" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="398.8" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="396.0" y="238.0" transform="rotate(-90 396.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-04</text>
-<rect x="404.6" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="407.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="410.2" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="412.6" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="409.8" y="238.0" transform="rotate(-90 409.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-06</text>
-<rect x="418.5" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="420.9" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="423.7" y="238.0" transform="rotate(-90 423.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-08</text>
-<rect x="432.4" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="434.8" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="437.9" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="440.4" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="437.6" y="238.0" transform="rotate(-90 437.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-09</text>
-<rect x="451.8" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="454.2" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="451.5" y="238.0" transform="rotate(-90 451.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-10</text>
-<rect x="465.7" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="468.1" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="465.3" y="238.0" transform="rotate(-90 465.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-11</text>
-<rect x="479.6" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="482.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="479.2" y="238.0" transform="rotate(-90 479.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-12</text>
-<rect x="487.8" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="490.3" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="493.4" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="495.9" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="493.1" y="238.0" transform="rotate(-90 493.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-13</text>
-<rect x="501.7" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="504.1" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="507.3" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="509.7" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="506.9" y="238.0" transform="rotate(-90 506.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-14</text>
-<rect x="515.6" y="96.7" width="4.9" height="133.3" fill="#5fa777"/>
-<text x="518.0" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">2</text>
-<text x="520.8" y="238.0" transform="rotate(-90 520.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-15</text>
-<rect x="529.5" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="531.9" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="535.0" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="537.5" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="534.7" y="238.0" transform="rotate(-90 534.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-16</text>
-<rect x="543.3" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="545.8" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="548.9" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="551.3" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="548.5" y="238.0" transform="rotate(-90 548.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-17</text>
-<rect x="557.2" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="559.6" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="562.8" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="565.2" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="562.4" y="238.0" transform="rotate(-90 562.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-18</text>
-<rect x="571.1" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="573.5" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="576.7" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="579.1" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="576.3" y="238.0" transform="rotate(-90 576.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-20</text>
-<rect x="584.9" y="96.7" width="4.9" height="133.3" fill="#5fa777"/>
-<text x="587.4" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">2</text>
-<text x="590.2" y="238.0" transform="rotate(-90 590.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-21</text>
-<rect x="598.8" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="601.2" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="604.4" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="606.8" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="604.0" y="238.0" transform="rotate(-90 604.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-23</text>
-<rect x="618.3" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="620.7" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="617.9" y="238.0" transform="rotate(-90 617.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-24</text>
-<rect x="626.6" y="96.7" width="4.9" height="133.3" fill="#5fa777"/>
-<text x="629.0" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">2</text>
-<rect x="632.1" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="634.6" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="631.8" y="238.0" transform="rotate(-90 631.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-25</text>
-<rect x="640.4" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="642.9" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="646.0" y="30.0" width="4.9" height="200.0" fill="#c25450"/>
-<text x="648.4" y="24.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">3</text>
-<text x="645.6" y="238.0" transform="rotate(-90 645.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-27</text>
-<rect x="654.3" y="96.7" width="4.9" height="133.3" fill="#5fa777"/>
-<text x="656.7" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">2</text>
-<text x="659.5" y="238.0" transform="rotate(-90 659.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-28</text>
-<rect x="673.8" y="30.0" width="4.9" height="200.0" fill="#c25450"/>
-<text x="676.2" y="24.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">3</text>
-<text x="673.4" y="238.0" transform="rotate(-90 673.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-29</text>
-<rect x="682.0" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="684.5" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="687.6" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="690.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="687.3" y="238.0" transform="rotate(-90 687.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">11-30</text>
-<rect x="695.9" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="698.3" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="701.5" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="703.9" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="701.1" y="238.0" transform="rotate(-90 701.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-01</text>
-<rect x="709.8" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="712.2" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="715.0" y="238.0" transform="rotate(-90 715.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-02</text>
-<rect x="723.7" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="726.1" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="729.2" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="731.7" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="728.9" y="238.0" transform="rotate(-90 728.9 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-03</text>
-<rect x="737.5" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="740.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="742.7" y="238.0" transform="rotate(-90 742.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-04</text>
-<rect x="757.0" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="759.4" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="756.6" y="238.0" transform="rotate(-90 756.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-05</text>
-<rect x="765.3" y="96.7" width="4.9" height="133.3" fill="#5fa777"/>
-<text x="767.7" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">2</text>
-<rect x="770.8" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="773.3" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="770.5" y="238.0" transform="rotate(-90 770.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-06</text>
-<rect x="784.7" y="96.7" width="4.9" height="133.3" fill="#c25450"/>
-<text x="787.1" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">2</text>
-<text x="784.4" y="238.0" transform="rotate(-90 784.4 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-07</text>
-<rect x="798.6" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="801.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="798.2" y="238.0" transform="rotate(-90 798.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-08</text>
-<rect x="806.9" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="809.3" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="812.5" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="814.9" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="812.1" y="238.0" transform="rotate(-90 812.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-10</text>
-<rect x="820.7" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="823.2" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="826.3" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="828.8" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="826.0" y="238.0" transform="rotate(-90 826.0 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-12</text>
-<rect x="834.6" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="837.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="839.8" y="238.0" transform="rotate(-90 839.8 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-14</text>
-<rect x="854.1" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="856.5" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="853.7" y="238.0" transform="rotate(-90 853.7 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-15</text>
-<rect x="862.4" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="864.8" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<rect x="867.9" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="870.4" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="867.6" y="238.0" transform="rotate(-90 867.6 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-16</text>
-<rect x="876.2" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="878.7" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="881.5" y="238.0" transform="rotate(-90 881.5 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-18</text>
-<rect x="890.1" y="96.7" width="4.9" height="133.3" fill="#5fa777"/>
-<text x="892.5" y="90.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">2</text>
-<rect x="895.7" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="898.1" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="895.3" y="238.0" transform="rotate(-90 895.3 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-19</text>
-<rect x="909.6" y="163.3" width="4.9" height="66.7" fill="#c25450"/>
-<text x="912.0" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#c25450">1</text>
-<text x="909.2" y="238.0" transform="rotate(-90 909.2 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-20</text>
-<rect x="917.8" y="163.3" width="4.9" height="66.7" fill="#5fa777"/>
-<text x="920.3" y="157.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#5fa777">1</text>
-<text x="923.1" y="238.0" transform="rotate(-90 923.1 238.0)" text-anchor="end" dominant-baseline="middle" font-family="ui-monospace, monospace" font-size="12" fill="#8a857a">12-21</text>
-<line x1="70" y1="230" x2="930" y2="230" stroke="#2a3140" stroke-width="1"/>
-</svg>
+<rect x="74.4" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-11-23: 1W-2L</title></rect>
+<rect x="88.9" y="105.3" width="12.5" height="150.7" fill="#c25450"><title>2026-11-23: 1W-2L</title></rect>
+<rect x="124.7" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-11-24: 0W-1L</title></rect>
+<rect x="146.1" y="105.3" width="12.5" height="150.7" fill="#5fa777"><title>2026-11-25: 2W-2L</title></rect>
+<rect x="160.5" y="105.3" width="12.5" height="150.7" fill="#c25450"><title>2026-11-25: 2W-2L</title></rect>
+<rect x="181.9" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-11-27: 1W-3L</title></rect>
+<rect x="196.4" y="30.0" width="12.5" height="226.0" fill="#c25450"><title>2026-11-27: 1W-3L</title></rect>
+<rect x="217.8" y="105.3" width="12.5" height="150.7" fill="#5fa777"><title>2026-11-28: 2W-0L</title></rect>
+<rect x="268.0" y="30.0" width="12.5" height="226.0" fill="#c25450"><title>2026-11-29: 0W-3L</title></rect>
+<rect x="289.4" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-11-30: 1W-1L</title></rect>
+<rect x="303.9" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-11-30: 1W-1L</title></rect>
+<rect x="325.3" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-01: 1W-2L</title></rect>
+<rect x="339.7" y="105.3" width="12.5" height="150.7" fill="#c25450"><title>2026-12-01: 1W-2L</title></rect>
+<rect x="361.1" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-02: 1W-0L</title></rect>
+<rect x="396.9" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-03: 1W-1L</title></rect>
+<rect x="411.4" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-12-03: 1W-1L</title></rect>
+<rect x="432.8" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-04: 1W-0L</title></rect>
+<rect x="483.0" y="105.3" width="12.5" height="150.7" fill="#c25450"><title>2026-12-05: 0W-2L</title></rect>
+<rect x="504.4" y="105.3" width="12.5" height="150.7" fill="#5fa777"><title>2026-12-06: 2W-2L</title></rect>
+<rect x="518.9" y="105.3" width="12.5" height="150.7" fill="#c25450"><title>2026-12-06: 2W-2L</title></rect>
+<rect x="554.7" y="105.3" width="12.5" height="150.7" fill="#c25450"><title>2026-12-07: 0W-2L</title></rect>
+<rect x="590.5" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-12-08: 0W-1L</title></rect>
+<rect x="611.9" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-10: 1W-1L</title></rect>
+<rect x="626.4" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-12-10: 1W-1L</title></rect>
+<rect x="647.8" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-12: 1W-1L</title></rect>
+<rect x="662.2" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-12-12: 1W-1L</title></rect>
+<rect x="683.6" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-14: 1W-0L</title></rect>
+<rect x="733.9" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-12-15: 0W-1L</title></rect>
+<rect x="755.3" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="769.7" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="791.1" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-18: 1W-0L</title></rect>
+<rect x="826.9" y="105.3" width="12.5" height="150.7" fill="#5fa777"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="841.4" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="877.2" y="180.7" width="12.5" height="75.3" fill="#c25450"><title>2026-12-20: 0W-1L</title></rect>
+<rect x="898.6" y="180.7" width="12.5" height="75.3" fill="#5fa777"><title>2026-12-21: 1W-0L</title></rect>
+<line x1="70" y1="256" x2="930" y2="256" stroke="#2a3140" stroke-width="1"/>
+<line x1="87.9" y1="256.0" x2="87.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="123.8" y1="256.0" x2="123.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="159.6" y1="256.0" x2="159.6" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="159.6" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-25</text>
+<line x1="195.4" y1="256.0" x2="195.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="231.2" y1="256.0" x2="231.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="267.1" y1="256.0" x2="267.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="302.9" y1="256.0" x2="302.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="338.8" y1="256.0" x2="338.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="374.6" y1="256.0" x2="374.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="410.4" y1="256.0" x2="410.4" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="410.4" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-03</text>
+<line x1="446.2" y1="256.0" x2="446.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="482.1" y1="256.0" x2="482.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="517.9" y1="256.0" x2="517.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="553.8" y1="256.0" x2="553.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="589.6" y1="256.0" x2="589.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="625.4" y1="256.0" x2="625.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="661.2" y1="256.0" x2="661.2" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="661.2" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-12</text>
+<line x1="697.1" y1="256.0" x2="697.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="732.9" y1="256.0" x2="732.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="768.8" y1="256.0" x2="768.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="804.6" y1="256.0" x2="804.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="840.4" y1="256.0" x2="840.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="876.2" y1="256.0" x2="876.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="912.1" y1="256.0" x2="912.1" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="912.1" y="280.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div><div class="cw-narrow"><svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" class="chart-svg chart-svg-narrow">
+<line x1="80" y1="296.0" x2="452" y2="296.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="300.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">0</text>
+<line x1="80" y1="207.3" x2="452" y2="207.3" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="211.3" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">1</text>
+<line x1="80" y1="118.7" x2="452" y2="118.7" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="122.7" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">2</text>
+<line x1="80" y1="30.0" x2="452" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">3</text>
+<rect x="81.9" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-11-23: 1W-2L</title></rect>
+<rect x="88.2" y="118.7" width="5.4" height="177.3" fill="#c25450"><title>2026-11-23: 1W-2L</title></rect>
+<rect x="103.7" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-11-24: 0W-1L</title></rect>
+<rect x="112.9" y="118.7" width="5.4" height="177.3" fill="#5fa777"><title>2026-11-25: 2W-2L</title></rect>
+<rect x="119.2" y="118.7" width="5.4" height="177.3" fill="#c25450"><title>2026-11-25: 2W-2L</title></rect>
+<rect x="128.4" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-11-27: 1W-3L</title></rect>
+<rect x="134.7" y="30.0" width="5.4" height="266.0" fill="#c25450"><title>2026-11-27: 1W-3L</title></rect>
+<rect x="143.9" y="118.7" width="5.4" height="177.3" fill="#5fa777"><title>2026-11-28: 2W-0L</title></rect>
+<rect x="165.7" y="30.0" width="5.4" height="266.0" fill="#c25450"><title>2026-11-29: 0W-3L</title></rect>
+<rect x="174.9" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-11-30: 1W-1L</title></rect>
+<rect x="181.2" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-11-30: 1W-1L</title></rect>
+<rect x="190.4" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-01: 1W-2L</title></rect>
+<rect x="196.7" y="118.7" width="5.4" height="177.3" fill="#c25450"><title>2026-12-01: 1W-2L</title></rect>
+<rect x="205.9" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-02: 1W-0L</title></rect>
+<rect x="221.4" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-03: 1W-1L</title></rect>
+<rect x="227.7" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-12-03: 1W-1L</title></rect>
+<rect x="236.9" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-04: 1W-0L</title></rect>
+<rect x="258.7" y="118.7" width="5.4" height="177.3" fill="#c25450"><title>2026-12-05: 0W-2L</title></rect>
+<rect x="267.9" y="118.7" width="5.4" height="177.3" fill="#5fa777"><title>2026-12-06: 2W-2L</title></rect>
+<rect x="274.2" y="118.7" width="5.4" height="177.3" fill="#c25450"><title>2026-12-06: 2W-2L</title></rect>
+<rect x="289.7" y="118.7" width="5.4" height="177.3" fill="#c25450"><title>2026-12-07: 0W-2L</title></rect>
+<rect x="305.2" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-12-08: 0W-1L</title></rect>
+<rect x="314.4" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-10: 1W-1L</title></rect>
+<rect x="320.7" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-12-10: 1W-1L</title></rect>
+<rect x="329.9" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-12: 1W-1L</title></rect>
+<rect x="336.2" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-12-12: 1W-1L</title></rect>
+<rect x="345.4" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-14: 1W-0L</title></rect>
+<rect x="367.2" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-12-15: 0W-1L</title></rect>
+<rect x="376.4" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="382.7" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="391.9" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-18: 1W-0L</title></rect>
+<rect x="407.4" y="118.7" width="5.4" height="177.3" fill="#5fa777"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="413.7" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="429.2" y="207.3" width="5.4" height="88.7" fill="#c25450"><title>2026-12-20: 0W-1L</title></rect>
+<rect x="438.4" y="207.3" width="5.4" height="88.7" fill="#5fa777"><title>2026-12-21: 1W-0L</title></rect>
+<line x1="80" y1="296" x2="452" y2="296" stroke="#2a3140" stroke-width="1"/>
+<line x1="87.8" y1="296.0" x2="87.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="103.2" y1="296.0" x2="103.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="118.8" y1="296.0" x2="118.8" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="118.8" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-25</text>
+<line x1="134.2" y1="296.0" x2="134.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="149.8" y1="296.0" x2="149.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="165.2" y1="296.0" x2="165.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="180.8" y1="296.0" x2="180.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="196.2" y1="296.0" x2="196.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="211.8" y1="296.0" x2="211.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="227.2" y1="296.0" x2="227.2" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="227.2" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-03</text>
+<line x1="242.8" y1="296.0" x2="242.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="258.2" y1="296.0" x2="258.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="273.8" y1="296.0" x2="273.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="289.2" y1="296.0" x2="289.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="304.8" y1="296.0" x2="304.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="320.2" y1="296.0" x2="320.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="335.8" y1="296.0" x2="335.8" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="335.8" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-12</text>
+<line x1="351.2" y1="296.0" x2="351.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="366.8" y1="296.0" x2="366.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="382.2" y1="296.0" x2="382.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="397.8" y1="296.0" x2="397.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="413.2" y1="296.0" x2="413.2" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="428.8" y1="296.0" x2="428.8" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="444.2" y1="296.0" x2="444.2" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="444.2" y="320.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div></div><div class="cr-view cr-vall"><div class="cw-wide"><svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+<line x1="70" y1="256.0" x2="930" y2="256.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="260.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">0</text>
+<line x1="70" y1="180.7" x2="930" y2="180.7" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="184.7" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">1</text>
+<line x1="70" y1="105.3" x2="930" y2="105.3" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="109.3" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">2</text>
+<line x1="70" y1="30.0" x2="930" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="62" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">3</text>
+<rect x="71.7" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-05-19: 1W-0L</title></rect>
+<rect x="85.6" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-05-21: 1W-0L</title></rect>
+<rect x="105.0" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-05-22: 0W-1L</title></rect>
+<rect x="113.3" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-05-23: 1W-0L</title></rect>
+<rect x="127.2" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-05-24: 1W-0L</title></rect>
+<rect x="141.1" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-05-26: 1W-0L</title></rect>
+<rect x="154.9" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-05-28: 1W-0L</title></rect>
+<rect x="174.4" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-05-30: 0W-1L</title></rect>
+<rect x="188.3" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-06-08: 0W-1L</title></rect>
+<rect x="196.6" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-06-10: 1W-0L</title></rect>
+<rect x="216.0" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-10-20: 0W-2L</title></rect>
+<rect x="224.3" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-10-21: 1W-1L</title></rect>
+<rect x="229.9" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-10-21: 1W-1L</title></rect>
+<rect x="243.8" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-10-23: 0W-2L</title></rect>
+<rect x="252.0" y="105.3" width="4.9" height="150.7" fill="#5fa777"><title>2026-10-24: 2W-0L</title></rect>
+<rect x="271.5" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-10-25: 0W-2L</title></rect>
+<rect x="279.8" y="105.3" width="4.9" height="150.7" fill="#5fa777"><title>2026-10-26: 2W-0L</title></rect>
+<rect x="293.7" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-10-27: 1W-0L</title></rect>
+<rect x="307.5" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-10-28: 1W-1L</title></rect>
+<rect x="313.1" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-10-28: 1W-1L</title></rect>
+<rect x="321.4" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-10-29: 1W-0L</title></rect>
+<rect x="340.8" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-10-30: 0W-2L</title></rect>
+<rect x="349.1" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-10-31: 1W-1L</title></rect>
+<rect x="354.7" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-10-31: 1W-1L</title></rect>
+<rect x="368.6" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-01: 0W-1L</title></rect>
+<rect x="382.5" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-11-02: 0W-2L</title></rect>
+<rect x="390.7" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-04: 1W-1L</title></rect>
+<rect x="396.3" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-04: 1W-1L</title></rect>
+<rect x="404.6" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-06: 1W-1L</title></rect>
+<rect x="410.2" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-06: 1W-1L</title></rect>
+<rect x="418.5" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-08: 1W-0L</title></rect>
+<rect x="432.4" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-09: 1W-1L</title></rect>
+<rect x="437.9" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-09: 1W-1L</title></rect>
+<rect x="451.8" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-11-10: 0W-2L</title></rect>
+<rect x="465.7" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-11-11: 0W-2L</title></rect>
+<rect x="479.6" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-12: 0W-1L</title></rect>
+<rect x="487.8" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-13: 1W-1L</title></rect>
+<rect x="493.4" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-13: 1W-1L</title></rect>
+<rect x="501.7" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-14: 1W-1L</title></rect>
+<rect x="507.3" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-14: 1W-1L</title></rect>
+<rect x="515.6" y="105.3" width="4.9" height="150.7" fill="#5fa777"><title>2026-11-15: 2W-0L</title></rect>
+<rect x="529.5" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-16: 1W-1L</title></rect>
+<rect x="535.0" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-16: 1W-1L</title></rect>
+<rect x="543.3" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-17: 1W-1L</title></rect>
+<rect x="548.9" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-17: 1W-1L</title></rect>
+<rect x="557.2" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-18: 1W-1L</title></rect>
+<rect x="562.8" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-18: 1W-1L</title></rect>
+<rect x="571.1" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-20: 1W-1L</title></rect>
+<rect x="576.7" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-20: 1W-1L</title></rect>
+<rect x="584.9" y="105.3" width="4.9" height="150.7" fill="#5fa777"><title>2026-11-21: 2W-0L</title></rect>
+<rect x="598.8" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-23: 1W-2L</title></rect>
+<rect x="604.4" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-11-23: 1W-2L</title></rect>
+<rect x="618.3" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-24: 0W-1L</title></rect>
+<rect x="626.6" y="105.3" width="4.9" height="150.7" fill="#5fa777"><title>2026-11-25: 2W-2L</title></rect>
+<rect x="632.1" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-11-25: 2W-2L</title></rect>
+<rect x="640.4" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-27: 1W-3L</title></rect>
+<rect x="646.0" y="30.0" width="4.9" height="226.0" fill="#c25450"><title>2026-11-27: 1W-3L</title></rect>
+<rect x="654.3" y="105.3" width="4.9" height="150.7" fill="#5fa777"><title>2026-11-28: 2W-0L</title></rect>
+<rect x="673.8" y="30.0" width="4.9" height="226.0" fill="#c25450"><title>2026-11-29: 0W-3L</title></rect>
+<rect x="682.0" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-11-30: 1W-1L</title></rect>
+<rect x="687.6" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-11-30: 1W-1L</title></rect>
+<rect x="695.9" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-01: 1W-2L</title></rect>
+<rect x="701.5" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-12-01: 1W-2L</title></rect>
+<rect x="709.8" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-02: 1W-0L</title></rect>
+<rect x="723.7" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-03: 1W-1L</title></rect>
+<rect x="729.2" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-12-03: 1W-1L</title></rect>
+<rect x="737.5" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-04: 1W-0L</title></rect>
+<rect x="757.0" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-12-05: 0W-2L</title></rect>
+<rect x="765.3" y="105.3" width="4.9" height="150.7" fill="#5fa777"><title>2026-12-06: 2W-2L</title></rect>
+<rect x="770.8" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-12-06: 2W-2L</title></rect>
+<rect x="784.7" y="105.3" width="4.9" height="150.7" fill="#c25450"><title>2026-12-07: 0W-2L</title></rect>
+<rect x="798.6" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-12-08: 0W-1L</title></rect>
+<rect x="806.9" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-10: 1W-1L</title></rect>
+<rect x="812.5" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-12-10: 1W-1L</title></rect>
+<rect x="820.7" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-12: 1W-1L</title></rect>
+<rect x="826.3" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-12-12: 1W-1L</title></rect>
+<rect x="834.6" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-14: 1W-0L</title></rect>
+<rect x="854.1" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-12-15: 0W-1L</title></rect>
+<rect x="862.4" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="867.9" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="876.2" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-18: 1W-0L</title></rect>
+<rect x="890.1" y="105.3" width="4.9" height="150.7" fill="#5fa777"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="895.7" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="909.6" y="180.7" width="4.9" height="75.3" fill="#c25450"><title>2026-12-20: 0W-1L</title></rect>
+<rect x="917.8" y="180.7" width="4.9" height="75.3" fill="#5fa777"><title>2026-12-21: 1W-0L</title></rect>
+<line x1="70" y1="256" x2="930" y2="256" stroke="#2a3140" stroke-width="1"/>
+<line x1="76.9" y1="256.0" x2="76.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="90.8" y1="256.0" x2="90.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="104.7" y1="256.0" x2="104.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="118.5" y1="256.0" x2="118.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="132.4" y1="256.0" x2="132.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="146.3" y1="256.0" x2="146.3" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="146.3" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">05-26</text>
+<line x1="160.2" y1="256.0" x2="160.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="174.0" y1="256.0" x2="174.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="187.9" y1="256.0" x2="187.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="201.8" y1="256.0" x2="201.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="215.6" y1="256.0" x2="215.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="229.5" y1="256.0" x2="229.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="243.4" y1="256.0" x2="243.4" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="243.4" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">10-23</text>
+<line x1="257.3" y1="256.0" x2="257.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="271.1" y1="256.0" x2="271.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="285.0" y1="256.0" x2="285.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="298.9" y1="256.0" x2="298.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="312.7" y1="256.0" x2="312.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="326.6" y1="256.0" x2="326.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="340.5" y1="256.0" x2="340.5" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="340.5" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">10-30</text>
+<line x1="354.4" y1="256.0" x2="354.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="368.2" y1="256.0" x2="368.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="382.1" y1="256.0" x2="382.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="396.0" y1="256.0" x2="396.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="409.8" y1="256.0" x2="409.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="423.7" y1="256.0" x2="423.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="437.6" y1="256.0" x2="437.6" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="437.6" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-09</text>
+<line x1="451.5" y1="256.0" x2="451.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="465.3" y1="256.0" x2="465.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="479.2" y1="256.0" x2="479.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="493.1" y1="256.0" x2="493.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="506.9" y1="256.0" x2="506.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="520.8" y1="256.0" x2="520.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="534.7" y1="256.0" x2="534.7" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="534.7" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-16</text>
+<line x1="548.5" y1="256.0" x2="548.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="562.4" y1="256.0" x2="562.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="576.3" y1="256.0" x2="576.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="590.2" y1="256.0" x2="590.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="604.0" y1="256.0" x2="604.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="617.9" y1="256.0" x2="617.9" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="631.8" y1="256.0" x2="631.8" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="631.8" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-25</text>
+<line x1="645.6" y1="256.0" x2="645.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="659.5" y1="256.0" x2="659.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="673.4" y1="256.0" x2="673.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="687.3" y1="256.0" x2="687.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="701.1" y1="256.0" x2="701.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="715.0" y1="256.0" x2="715.0" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="728.9" y1="256.0" x2="728.9" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="728.9" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-03</text>
+<line x1="742.7" y1="256.0" x2="742.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="756.6" y1="256.0" x2="756.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="770.5" y1="256.0" x2="770.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="784.4" y1="256.0" x2="784.4" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="798.2" y1="256.0" x2="798.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="812.1" y1="256.0" x2="812.1" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="826.0" y1="256.0" x2="826.0" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="826.0" y="280.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-12</text>
+<line x1="839.8" y1="256.0" x2="839.8" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="853.7" y1="256.0" x2="853.7" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="867.6" y1="256.0" x2="867.6" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="881.5" y1="256.0" x2="881.5" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="895.3" y1="256.0" x2="895.3" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="909.2" y1="256.0" x2="909.2" y2="260.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="923.1" y1="256.0" x2="923.1" y2="263.0" stroke="#8a857a" stroke-width="1"/>
+<text x="923.1" y="280.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div><div class="cw-narrow"><svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" class="chart-svg chart-svg-narrow">
+<line x1="80" y1="296.0" x2="452" y2="296.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="300.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">0</text>
+<line x1="80" y1="207.3" x2="452" y2="207.3" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="211.3" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">1</text>
+<line x1="80" y1="118.7" x2="452" y2="118.7" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="122.7" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">2</text>
+<line x1="80" y1="30.0" x2="452" y2="30.0" stroke="#1f2530" stroke-width="1"/>
+<text x="72" y="34.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5c5851">3</text>
+<rect x="80.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-05-19: 1W-0L</title></rect>
+<rect x="86.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-05-21: 1W-0L</title></rect>
+<rect x="95.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-05-22: 0W-1L</title></rect>
+<rect x="98.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-05-23: 1W-0L</title></rect>
+<rect x="104.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-05-24: 1W-0L</title></rect>
+<rect x="110.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-05-26: 1W-0L</title></rect>
+<rect x="116.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-05-28: 1W-0L</title></rect>
+<rect x="125.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-05-30: 0W-1L</title></rect>
+<rect x="131.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-06-08: 0W-1L</title></rect>
+<rect x="134.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-06-10: 1W-0L</title></rect>
+<rect x="143.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-10-20: 0W-2L</title></rect>
+<rect x="146.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-10-21: 1W-1L</title></rect>
+<rect x="149.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-10-21: 1W-1L</title></rect>
+<rect x="155.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-10-23: 0W-2L</title></rect>
+<rect x="158.7" y="118.7" width="2.1" height="177.3" fill="#5fa777"><title>2026-10-24: 2W-0L</title></rect>
+<rect x="167.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-10-25: 0W-2L</title></rect>
+<rect x="170.7" y="118.7" width="2.1" height="177.3" fill="#5fa777"><title>2026-10-26: 2W-0L</title></rect>
+<rect x="176.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-10-27: 1W-0L</title></rect>
+<rect x="182.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-10-28: 1W-1L</title></rect>
+<rect x="185.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-10-28: 1W-1L</title></rect>
+<rect x="188.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-10-29: 1W-0L</title></rect>
+<rect x="197.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-10-30: 0W-2L</title></rect>
+<rect x="200.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-10-31: 1W-1L</title></rect>
+<rect x="203.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-10-31: 1W-1L</title></rect>
+<rect x="209.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-01: 0W-1L</title></rect>
+<rect x="215.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-11-02: 0W-2L</title></rect>
+<rect x="218.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-04: 1W-1L</title></rect>
+<rect x="221.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-04: 1W-1L</title></rect>
+<rect x="224.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-06: 1W-1L</title></rect>
+<rect x="227.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-06: 1W-1L</title></rect>
+<rect x="230.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-08: 1W-0L</title></rect>
+<rect x="236.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-09: 1W-1L</title></rect>
+<rect x="239.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-09: 1W-1L</title></rect>
+<rect x="245.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-11-10: 0W-2L</title></rect>
+<rect x="251.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-11-11: 0W-2L</title></rect>
+<rect x="257.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-12: 0W-1L</title></rect>
+<rect x="260.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-13: 1W-1L</title></rect>
+<rect x="263.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-13: 1W-1L</title></rect>
+<rect x="266.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-14: 1W-1L</title></rect>
+<rect x="269.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-14: 1W-1L</title></rect>
+<rect x="272.7" y="118.7" width="2.1" height="177.3" fill="#5fa777"><title>2026-11-15: 2W-0L</title></rect>
+<rect x="278.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-16: 1W-1L</title></rect>
+<rect x="281.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-16: 1W-1L</title></rect>
+<rect x="284.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-17: 1W-1L</title></rect>
+<rect x="287.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-17: 1W-1L</title></rect>
+<rect x="290.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-18: 1W-1L</title></rect>
+<rect x="293.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-18: 1W-1L</title></rect>
+<rect x="296.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-20: 1W-1L</title></rect>
+<rect x="299.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-20: 1W-1L</title></rect>
+<rect x="302.7" y="118.7" width="2.1" height="177.3" fill="#5fa777"><title>2026-11-21: 2W-0L</title></rect>
+<rect x="308.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-23: 1W-2L</title></rect>
+<rect x="311.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-11-23: 1W-2L</title></rect>
+<rect x="317.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-24: 0W-1L</title></rect>
+<rect x="320.7" y="118.7" width="2.1" height="177.3" fill="#5fa777"><title>2026-11-25: 2W-2L</title></rect>
+<rect x="323.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-11-25: 2W-2L</title></rect>
+<rect x="326.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-27: 1W-3L</title></rect>
+<rect x="329.2" y="30.0" width="2.1" height="266.0" fill="#c25450"><title>2026-11-27: 1W-3L</title></rect>
+<rect x="332.7" y="118.7" width="2.1" height="177.3" fill="#5fa777"><title>2026-11-28: 2W-0L</title></rect>
+<rect x="341.2" y="30.0" width="2.1" height="266.0" fill="#c25450"><title>2026-11-29: 0W-3L</title></rect>
+<rect x="344.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-11-30: 1W-1L</title></rect>
+<rect x="347.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-11-30: 1W-1L</title></rect>
+<rect x="350.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-01: 1W-2L</title></rect>
+<rect x="353.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-12-01: 1W-2L</title></rect>
+<rect x="356.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-02: 1W-0L</title></rect>
+<rect x="362.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-03: 1W-1L</title></rect>
+<rect x="365.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-12-03: 1W-1L</title></rect>
+<rect x="368.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-04: 1W-0L</title></rect>
+<rect x="377.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-12-05: 0W-2L</title></rect>
+<rect x="380.7" y="118.7" width="2.1" height="177.3" fill="#5fa777"><title>2026-12-06: 2W-2L</title></rect>
+<rect x="383.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-12-06: 2W-2L</title></rect>
+<rect x="389.2" y="118.7" width="2.1" height="177.3" fill="#c25450"><title>2026-12-07: 0W-2L</title></rect>
+<rect x="395.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-12-08: 0W-1L</title></rect>
+<rect x="398.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-10: 1W-1L</title></rect>
+<rect x="401.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-12-10: 1W-1L</title></rect>
+<rect x="404.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-12: 1W-1L</title></rect>
+<rect x="407.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-12-12: 1W-1L</title></rect>
+<rect x="410.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-14: 1W-0L</title></rect>
+<rect x="419.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-12-15: 0W-1L</title></rect>
+<rect x="422.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="425.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-12-16: 1W-1L</title></rect>
+<rect x="428.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-18: 1W-0L</title></rect>
+<rect x="434.7" y="118.7" width="2.1" height="177.3" fill="#5fa777"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="437.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-12-19: 2W-1L</title></rect>
+<rect x="443.2" y="207.3" width="2.1" height="88.7" fill="#c25450"><title>2026-12-20: 0W-1L</title></rect>
+<rect x="446.7" y="207.3" width="2.1" height="88.7" fill="#5fa777"><title>2026-12-21: 1W-0L</title></rect>
+<line x1="80" y1="296" x2="452" y2="296" stroke="#2a3140" stroke-width="1"/>
+<line x1="83.0" y1="296.0" x2="83.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="89.0" y1="296.0" x2="89.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="95.0" y1="296.0" x2="95.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="101.0" y1="296.0" x2="101.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="107.0" y1="296.0" x2="107.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="113.0" y1="296.0" x2="113.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="119.0" y1="296.0" x2="119.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="125.0" y1="296.0" x2="125.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="131.0" y1="296.0" x2="131.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="137.0" y1="296.0" x2="137.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="143.0" y1="296.0" x2="143.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="149.0" y1="296.0" x2="149.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="155.0" y1="296.0" x2="155.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="161.0" y1="296.0" x2="161.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="167.0" y1="296.0" x2="167.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="173.0" y1="296.0" x2="173.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="179.0" y1="296.0" x2="179.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="185.0" y1="296.0" x2="185.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="191.0" y1="296.0" x2="191.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="197.0" y1="296.0" x2="197.0" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="197.0" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">10-30</text>
+<line x1="203.0" y1="296.0" x2="203.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="209.0" y1="296.0" x2="209.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="215.0" y1="296.0" x2="215.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="221.0" y1="296.0" x2="221.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="227.0" y1="296.0" x2="227.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="233.0" y1="296.0" x2="233.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="239.0" y1="296.0" x2="239.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="245.0" y1="296.0" x2="245.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="251.0" y1="296.0" x2="251.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="257.0" y1="296.0" x2="257.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="263.0" y1="296.0" x2="263.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="269.0" y1="296.0" x2="269.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="275.0" y1="296.0" x2="275.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="281.0" y1="296.0" x2="281.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="287.0" y1="296.0" x2="287.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="293.0" y1="296.0" x2="293.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="299.0" y1="296.0" x2="299.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="305.0" y1="296.0" x2="305.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="311.0" y1="296.0" x2="311.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="317.0" y1="296.0" x2="317.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="323.0" y1="296.0" x2="323.0" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="323.0" y="320.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">11-25</text>
+<line x1="329.0" y1="296.0" x2="329.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="335.0" y1="296.0" x2="335.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="341.0" y1="296.0" x2="341.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="347.0" y1="296.0" x2="347.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="353.0" y1="296.0" x2="353.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="359.0" y1="296.0" x2="359.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="365.0" y1="296.0" x2="365.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="371.0" y1="296.0" x2="371.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="377.0" y1="296.0" x2="377.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="383.0" y1="296.0" x2="383.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="389.0" y1="296.0" x2="389.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="395.0" y1="296.0" x2="395.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="401.0" y1="296.0" x2="401.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="407.0" y1="296.0" x2="407.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="413.0" y1="296.0" x2="413.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="419.0" y1="296.0" x2="419.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="425.0" y1="296.0" x2="425.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="431.0" y1="296.0" x2="431.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="437.0" y1="296.0" x2="437.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="443.0" y1="296.0" x2="443.0" y2="300.0" stroke="#2a3140" stroke-width="1"/>
+<line x1="449.0" y1="296.0" x2="449.0" y2="303.0" stroke="#8a857a" stroke-width="1"/>
+<text x="449.0" y="320.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#8a857a">12-21</text>
+</svg></div></div>
     </div>
   </div>
 </div>
