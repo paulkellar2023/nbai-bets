@@ -28,7 +28,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: var(--body); font-weight: 400; font-variant-numeric: lining-nums tabular-nums; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; background-image: radial-gradient(at 20% 0%, #1c222d 0%, transparent 50%), radial-gradient(at 80% 100%, #1a1f28 0%, transparent 50%); background-attachment: fixed; }
 
-  /* P&L STRIP — now two rows: 4 financial + 3 tier records */
+  /* P&L STRIP, now two rows: 4 financial + 3 tier records */
   .pnl-strip { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
   .pnl-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 1px; }
   .pnl-row { display: grid; gap: 1px; background: var(--border-soft); }
@@ -56,7 +56,7 @@
   .meta-bar { font-family: var(--mono); font-size: 0.72rem; color: var(--text-mute); letter-spacing: 0.08em; text-transform: uppercase; }
   .meta-bar strong { color: var(--text-dim); font-weight: 500; }
 
-  /* MASTHEAD — heading now centered, fluid sizing, less vertical space */
+  /* MASTHEAD, heading now centered, fluid sizing, less vertical space */
   .masthead { max-width: 1080px; margin: 0 auto; padding: 56px 32px 48px; text-align: center; }
   .masthead-eyebrow { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.24em; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 14px; justify-content: center; }
   .eyebrow-line { flex: 1; max-width: 80px; height: 1px; background: var(--accent); opacity: 0.4; }
@@ -97,7 +97,7 @@
   .summary-value.pass { color: var(--pass); }
   .summary-sub { font-family: var(--mono); font-size: 0.7rem; color: var(--text-mute); margin-top: 6px; }
 
-  /* (tier-strip section is REMOVED — data now in top P&L row 2) */
+  /* (tier-strip section is REMOVED, data now in top P&L row 2) */
 
   .games { max-width: 1080px; margin: 0 auto; padding: 0 32px 100px; }
   .section-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em; color: var(--text-mute); text-transform: uppercase; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: baseline; }
@@ -452,6 +452,36 @@
   #cr-360:checked ~ .cs-bar label[for="cr-360"] { color: var(--accent); background: var(--accent-soft); }
   #cr-360:focus-visible ~ .cs-bar label[for="cr-360"] { outline: 2px solid var(--accent); outline-offset: -2px; }
   #cr-360:checked ~ .cs-pane .cr-v360 { display: block; }
+  /* fix15.26 design pass */
+  .pnl-more-cb { position: absolute; opacity: 0; pointer-events: none; }
+  .pnl-more-btn { display: none; }
+  .card.no-bet { border-left-color: var(--pass); }
+  .card.no-bet .bet-amount { color: var(--text-mute); font-size: 1.9rem; letter-spacing: 0.01em; }
+  .hist-season { display: flex; gap: 18px; align-items: baseline; margin: 26px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); }
+  .hist-season:first-child { margin-top: 0; }
+  .hist-season .hs-name { margin-right: auto; color: var(--accent); }
+  .games { padding-bottom: 48px; }
+  .charts-section { padding-bottom: 24px; }
+  footer { margin-top: 40px; }
+  @media (max-width: 760px) {
+    .pnl-more-btn { display: block; margin-top: 1px; padding: 9px 12px; background: var(--surface); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); cursor: pointer; }
+    .pnl-more-btn::before { content: "▸ "; }
+    #pnl-more:checked + .pnl-more-btn::before { content: "▾ "; }
+    .pnl-more-btn .pm-close, #pnl-more:checked + .pnl-more-btn .pm-open { display: none; }
+    #pnl-more:checked + .pnl-more-btn .pm-close { display: inline; }
+    #pnl-more:focus-visible + .pnl-more-btn { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .pnl-row.row-tiers { display: none; }
+    #pnl-more:checked ~ .pnl-row.row-tiers { display: grid; }
+    .meta-model { display: none; }
+    .direction-row { flex-direction: column; align-items: flex-start; }
+    .card.no-bet .bet-amount { font-size: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .pnl-row.row-financial { grid-template-columns: repeat(2, 1fr); }
+    .row-financial .pnl-cell { display: block; padding: 8px 12px; }
+    .row-financial .pnl-label { margin-bottom: 4px; }
+    .pnl-row.row-tiers { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -464,11 +494,12 @@
       <div class="pnl-cell"><div class="pnl-label">Net P&amp;L</div><div class="pnl-value neg">-$41.75<span class="pnl-record-rate">-83.5%</span></div></div>
       <div class="pnl-cell"><div class="pnl-label">Started</div><div class="pnl-value">$50.00</div></div>
     </div>
+    <input type="checkbox" id="pnl-more" class="pnl-more-cb"><label for="pnl-more" class="pnl-more-btn"><span class="pm-open">Show tier breakdown</span><span class="pm-close">Hide tier breakdown</span></label>
     <div class="pnl-row row-tiers">
       <div class="pnl-cell tier-cell tier-high"><div class="pnl-label">High Conf · 6.7+</div><div class="pnl-value">40-49<span class="pnl-record-rate">-$54.03</span></div></div>
       <div class="pnl-cell tier-cell tier-medium"><div class="pnl-label">Medium · 3.4–6.6</div><div class="pnl-value">11-10<span class="pnl-record-rate">+$12.27</span></div></div>
       <div class="pnl-cell tier-cell tier-contrarian"><div class="pnl-label">Contrarian · Underdog</div><div class="pnl-value">14-27<span class="pnl-record-rate">-$8.31</span></div></div>
-      <div class="pnl-cell tier-cell tier-favorite"><div class="pnl-label">Favorite · Overall</div><div class="pnl-value">37-32<span class="pnl-record-rate">-$33.44</span></div></div>
+      <div class="pnl-cell tier-cell tier-favorite"><div class="pnl-label">Favorite · With Market</div><div class="pnl-value">37-32<span class="pnl-record-rate">-$33.44</span></div></div>
     </div>
   </div>
 </div>
@@ -478,7 +509,7 @@
     <div class="brand"><span class="brand-dot"></span>HIDDEN&nbsp;LINES</div>
     <nav class="tabs"><a class="tab on" href="#/picks" data-v="picks">Picks</a><a class="tab" href="#/bracket" data-v="bracket">Bracket</a></nav>
     <div class="meta-bar">
-      <strong>v4_2026-05-19</strong> · 130 features · stacked ensemble · updated <strong>4:33 PM ET</strong>
+      <span class="meta-model"><strong>v4_2026-05-19</strong> · 130 features · stacked ensemble · </span>updated <strong>5:17 PM ET</strong>
     </div>
   </div>
 </div>
@@ -495,31 +526,13 @@
   </p>
 </div>
 
-<div class="picks-section">
-  <div class="picks-title">Today's Picks · 3 games</div>
-  <ul class="picks-list">
-        <li class="pick-item pick-favorite">
-          <span class="pick-matchup">DET @ OKC</span>
-          <span class="pick-spread">(OKC -3.0)</span>
-          <span class="pick-text"><span class="num">$2.89</span> recommended wager on Oklahoma City Thunder (<span class="num">35.0%</span> of bankroll)</span>
-        </li>
-        <li class="pick-item pick-contrarian">
-          <span class="pick-matchup">TOR @ WAS</span>
-          <span class="pick-spread">(TOR -6.0)</span>
-          <span class="pick-text"><span class="num">$0.58*</span> recommended wager on Toronto Raptors (<span class="num">7.0%</span> of bankroll) (underdog haircut)</span>
-        </li>
-        <li class="pick-item pick-contrarian">
-          <span class="pick-matchup">DAL @ GSW</span>
-          <span class="pick-spread">(GSW -2.5)</span>
-          <span class="pick-text">Not wagered: injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-<span class="num">39%</span> of expected production)</span>
-        </li></ul>
-</div>
+
 
 <div class="summary-strip">
   <div class="summary-grid">
     <div class="summary-cell"><div class="summary-label">Games on Slate</div><div class="summary-value">3</div><div class="summary-sub">today</div></div>
     <div class="summary-cell"><div class="summary-label">Actionable Bets</div><div class="summary-value favorite">2</div><div class="summary-sub">non-zero stakes</div></div>
-    <div class="summary-cell"><div class="summary-label">Passes / Avoid</div><div class="summary-value pass">1</div><div class="summary-sub">outside top 5 or AVOID</div></div>
+    <div class="summary-cell"><div class="summary-label">Not Wagered</div><div class="summary-value pass">1</div><div class="summary-sub">pass, avoid, limit or guard</div></div>
     <div class="summary-cell"><div class="summary-label">Total $ Recommended</div><div class="summary-value accent">$3.47</div><div class="summary-sub">across actionable bets</div></div>
   </div>
 </div>
@@ -544,7 +557,7 @@
     </div>
     <div class="direction-row">
       <div class="direction-tag tag-favorite">Favorite Play (Strong)</div>
-      <div class="direction-text"><strong>Ride the market</strong> — bet Oklahoma City Thunder (HOME), the agreed favorite.</div>
+      <div class="direction-text"><strong>Ride the market</strong>, bet Oklahoma City Thunder (HOME), the agreed favorite.</div>
     </div>
     <div class="card-toggle"><span class="t-open">Show deep dive</span><span class="t-close">Hide deep dive</span></div>
     </summary>
@@ -558,7 +571,7 @@
           <div class="meta-row"><span>Projected Margin</span><strong>OKC -3.0</strong></div>
           <div class="meta-row"><span>Expected Value</span><strong>$+0.095 / $1</strong></div>
           <div class="meta-row"><span>Kelly Stake</span><strong>5.0% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$292,829</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$407,790</strong></div>
         </div>
         
         <div class="buy-line">
@@ -582,13 +595,13 @@
         <div><span class="attr-score">7.0</span><span class="attr-score-suffix"> / 10</span></div>
         <div>
           <div class="attr-label">Attractiveness · HIGH tier</div>
-          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">partial confirmation</span><span class="tag">calibrated bin (±3pp)</span></div>
+          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">no signal confirmation</span><span class="tag">calibrated bin (±3pp)</span></div>
         </div>
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives OKC <span class="num">62%</span> vs. Polymarket&#x27;s <span class="num">52.5%</span> — a <span class="num">9.5</span>pp gap that is well outside the ±<span class="num">3</span>pp calibration error, making this exploitable.</li><li class="analysis-bullet">OKC&#x27;s ELO rating of <span class="num">1638</span> is the top driver, combined with a +<span class="num">5.5</span> offensive rating edge over Detroit.</li><li class="analysis-bullet">OKC&#x27;s defense forces opponents into tougher shot profiles, reflected in the opponent defensive rating differential of +<span class="num">3.9</span>.</li><li class="analysis-bullet">EV of <span class="num">$0.095</span> per dollar with ¼ Kelly stake signals a strong, disciplined play — not a max bet, but a clear lean.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$2.89</span> on Oklahoma City Thunder — model sees a <span class="num">9.5</span>pp edge over market price, backed by superior ELO, offensive efficiency, and defensive pressure.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives OKC <span class="num">62%</span> vs Polymarket&#x27;s <span class="num">52.5%</span>, a <span class="num">9.5</span>pp gap that is well outside the ±<span class="num">3</span>pp calibration error, making this exploitable.</li><li class="analysis-bullet">OKC&#x27;s ELO rating of <span class="num">1638</span> dominates, and their offensive rating outpaces Detroit by <span class="num">5.5</span> points per <span class="num">100</span> possessions.</li><li class="analysis-bullet">Detroit&#x27;s rebounding and assist differential push back, but the SHAP magnitudes are weaker than OKC&#x27;s driving factors.</li><li class="analysis-bullet">EV of <span class="num">$0.095</span> per dollar with a ¼ Kelly stake signals a strong, disciplined play, not a speculative flier.</li><li class="analysis-bullet">Market money flow leans Detroit at <span class="num">2.4%</span>, but liquidity is deep at <span class="num">$407</span>K, so this is a minor contrarian signal, not a red flag.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$2.89</span> on OKC Thunder because the model&#x27;s <span class="num">9.5</span>pp edge over Polymarket is calibration-validated, backed by superior ELO and offensive efficiency.</div>
       </div>
     </div>
   </details>
@@ -610,7 +623,7 @@
     </div>
     <div class="direction-row">
       <div class="direction-tag tag-contrarian">Contrarian Opportunity</div>
-      <div class="direction-text"><strong>Tail the underdog</strong> — model picks Toronto Raptors (AWAY), contrarian to market's pick.</div>
+      <div class="direction-text"><strong>Tail the underdog</strong>, model picks Toronto Raptors (AWAY), contrarian to market's pick.</div>
     </div>
     <div class="card-toggle"><span class="t-open">Show deep dive</span><span class="t-close">Hide deep dive</span></div>
     </summary>
@@ -624,7 +637,7 @@
           <div class="meta-row"><span>Projected Margin</span><strong>TOR -6.0</strong></div>
           <div class="meta-row"><span>Expected Value</span><strong>$+0.067 / $1</strong></div>
           <div class="meta-row"><span>Kelly Stake</span><strong>3.2% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$266,640</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$308,609</strong></div>
         </div>
         
         <div class="buy-line">
@@ -653,13 +666,13 @@
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Toronto <span class="num">55.2%</span> vs Polymarket&#x27;s <span class="num">48.5%</span> — a <span class="num">6.7</span>pp gap that clears the ±<span class="num">3.0</span>pp calibration band.</li><li class="analysis-bullet">ELO drives this call hard: Toronto carries a <span class="num">231</span>-point ELO advantage, the model&#x27;s dominant signal by far.</li><li class="analysis-bullet">Toronto also holds a meaningful defensive rating edge over opponents faced, reinforcing the ELO lean.</li><li class="analysis-bullet">EV of <span class="num">$0.067</span> per dollar with ¼ Kelly at <span class="num">3.2%</span> is a disciplined, modest-sized contrarian play — not a hammer bet.</li><li class="analysis-bullet">Market money is leaning Washington and price drift is flat, so you&#x27;re betting against the crowd with model backing.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$0.58</span> on Toronto because a <span class="num">231</span>-point ELO edge is being mispriced by the market at a <span class="num">6.7</span>pp exploitable gap.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Toronto <span class="num">55.2%</span> vs Polymarket&#x27;s <span class="num">48.5%</span>, a <span class="num">6.7</span>pp gap that clears the ±<span class="num">3.0</span>pp calibration band.</li><li class="analysis-bullet">ELO drives this call hard: Toronto carries a <span class="num">231</span>-point ELO advantage, making them the clear quality favorite.</li><li class="analysis-bullet">Toronto also holds a meaningful defensive rating edge over opponents faced, confirming the ELO signal.</li><li class="analysis-bullet">EV of <span class="num">$0.067</span> per dollar with ¼ Kelly at <span class="num">3.2%</span> is a modest but real edge, contrarian, not a screamer.</li><li class="analysis-bullet">Money flow leans Washington (<span class="num">4.2%</span>) and drift is absent, so the market isn&#x27;t confirming, size accordingly.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Bet <span class="num">$0.58</span> on Toronto Raptors because a <span class="num">231</span>-point ELO gap prices them as clear favorites that Polymarket is undervaluing by <span class="num">6.7</span>pp.</div>
       </div>
     </div>
   </details>
 
-  <details class="card contrarian">
+  <details class="card contrarian no-bet">
     <summary class="card-sum">
     <div class="card-header">
       <div>
@@ -669,14 +682,14 @@
       </div>
       <div class="bet-callout">
         <div class="bet-label">Suggested Bet</div>
-        <div class="bet-amount">$0.00</div>
+        <div class="bet-amount">No bet</div>
         <div class="bet-formula">injury guard</div>
         
       </div>
     </div>
     <div class="direction-row">
       <div class="direction-tag tag-contrarian">Contrarian Opportunity (Strong)</div>
-      <div class="direction-text"><strong>Tail the underdog</strong> — model picks Golden State Warriors (HOME), contrarian to market's pick. <strong>Not wagered:</strong> injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-39% of expected production).</div>
+      <div class="direction-text"><strong>Tail the underdog</strong>, model picks Golden State Warriors (HOME), contrarian to market's pick. <strong>Not wagered:</strong> injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-39% of expected production).</div>
     </div>
     <div class="card-toggle"><span class="t-open">Show deep dive</span><span class="t-close">Hide deep dive</span></div>
     </summary>
@@ -684,13 +697,13 @@
       <div>
         <div class="panel-title">Model vs Market</div>
         <table class="prob-table">
-          <tr><td class="team">Golden State Warriors</td><td class="num">57.4%</td><td class="num">43.5%</td><td class="delta delta-pos">+13.9</td></tr>
-          <tr><td class="team">Dallas Mavericks</td><td class="num">42.6%</td><td class="num">56.5%</td><td class="delta delta-neg">-13.9</td></tr></table>
+          <tr><td class="team">Golden State Warriors</td><td class="num">57.4%</td><td class="num">42.5%</td><td class="delta delta-pos">+14.9</td></tr>
+          <tr><td class="team">Dallas Mavericks</td><td class="num">42.6%</td><td class="num">57.5%</td><td class="delta delta-neg">-14.9</td></tr></table>
         <div class="meta-rows">
           <div class="meta-row"><span>Projected Margin</span><strong>GSW -2.5</strong></div>
-          <div class="meta-row"><span>Expected Value</span><strong>$+0.139 / $1</strong></div>
-          <div class="meta-row"><span>Kelly Stake</span><strong>6.1% of bankroll</strong></div>
-          <div class="meta-row"><span>Liquidity</span><strong>$188,179</strong></div>
+          <div class="meta-row"><span>Expected Value</span><strong>$+0.149 / $1</strong></div>
+          <div class="meta-row"><span>Kelly Stake</span><strong>6.5% of bankroll</strong></div>
+          <div class="meta-row"><span>Liquidity</span><strong>$239,930</strong></div>
         </div>
         
       </div>
@@ -708,7 +721,7 @@
         </div>
       </div>
       <div class="attractiveness">
-        <div><span class="attr-score">7.7</span><span class="attr-score-suffix"> / 10</span></div>
+        <div><span class="attr-score">8.0</span><span class="attr-score-suffix"> / 10</span></div>
         <div>
           <div class="attr-label">Attractiveness · HIGH tier</div>
           <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">decent liquidity</span><span class="tag">partial confirmation</span><span class="tag">calibrated bin (±3pp)</span><span class="tag">daily limit: rank #0</span></div>
@@ -716,8 +729,8 @@
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Golden State <span class="num">57.4%</span> vs Polymarket&#x27;s <span class="num">43.5%</span> — a <span class="num">13.9</span>pp gap that is too large to be noise.</li><li class="analysis-bullet">ELO marks Golden State as the superior team, and Dallas is running lean offensive production on the road.</li><li class="analysis-bullet">Golden State&#x27;s opponents block at a high rate, suggesting their defense creates problems Dallas struggles to solve.</li><li class="analysis-bullet">EV of <span class="num">$0.14</span> per dollar with ¼ Kelly confirms strong value; market is mispricing the home side significantly.</li><li class="analysis-bullet">Money flow leans Golden State at <span class="num">11%</span>, confirming smart money is already on the model&#x27;s side.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Not wagered (injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-<span class="num">39%</span> of expected production)). Model favors Golden State Warriors because the model sees a <span class="num">13.9</span>pp edge the market is ignoring on the home side.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Golden State <span class="num">57.4%</span> vs Polymarket&#x27;s <span class="num">42.5%</span>, a <span class="num">14.9</span>pp gap that is well outside noise.</li><li class="analysis-bullet">ELO marks Golden State as the stronger side, and Dallas&#x27;s road production metrics are weaker than the market prices in.</li><li class="analysis-bullet">Golden State&#x27;s opponents post a high block rate against them, signaling a defensive identity that slows visiting offenses like Dallas.</li><li class="analysis-bullet">EV of <span class="num">$0.15</span> per <span class="num">$1</span> and a ¼ Kelly stake confirm this as a strong contrarian play, not a marginal lean.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Not wagered (injury guard, GSW without Al Horford, Stephen Curry, Gary Payton II (-<span class="num">39%</span> of expected production)). Model favors Golden State because the model sees a <span class="num">14.9</span>pp edge the market is ignoring, driven by ELO superiority and Dallas&#x27;s underwhelming road output.</div>
       </div>
     </div>
   </details>
@@ -726,6 +739,7 @@
 <div class="history-section">
   <div class="section-label">Historical Results<span class="section-label-count">past bets vs actual outcomes</span></div>
   
+  <div class="hist-season"><span class="hs-name">2026-27 Season</span><span class="hm-rec">44-56</span><span class="hm-pnl neg">-$49.04</span></div>
   <details class="hist-month">
     <summary><span class="hm-name">December 2026</span><span class="hm-rec">14-16</span><span class="hm-pnl neg">-$7.47</span></summary>
     
@@ -736,7 +750,7 @@
           <div class="history-bet">
             <span class="history-matchup">PHI @ CHA</span>
             <span class="history-spread">(CHA -1.0)</span>
-            <span class="history-amount">— <span class="num">$0.66*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.66*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">8.8% of bankroll</span>
           </div>
@@ -750,11 +764,11 @@
           <div class="history-bet">
             <span class="history-matchup">IND @ LAC</span>
             <span class="history-spread">(LAC -2.5)</span>
-            <span class="history-amount">— <span class="num">$0.83*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.83*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.0% of bankroll</span>
           </div>
-          <div class="history-outcome">LAC missed — IND won by 8</div>
+          <div class="history-outcome">LAC missed, IND won by 8</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -764,17 +778,17 @@
           <div class="history-bet">
             <span class="history-matchup">POR @ CHA</span>
             <span class="history-spread">(CHA -0.5)</span>
-            <span class="history-amount">— <span class="num">$0.58*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.58*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">8.0% of bankroll</span>
           </div>
-          <div class="history-outcome">CHA missed — POR won by 11</div>
+          <div class="history-outcome">CHA missed, POR won by 11</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">CHI @ DAL</span>
             <span class="history-spread">(DAL -5.0)</span>
-            <span class="history-amount">— <span class="num">$2.09</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.09</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">28.9% of bankroll</span>
           </div>
@@ -784,7 +798,7 @@
           <div class="history-bet">
             <span class="history-matchup">ORL @ ATL</span>
             <span class="history-spread">(ATL -3.5)</span>
-            <span class="history-amount">— <span class="num">$0.94</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.94</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">13.0% of bankroll</span>
           </div>
@@ -798,7 +812,7 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ DET</span>
             <span class="history-spread">(DET -7.0)</span>
-            <span class="history-amount">— <span class="num">$2.10</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.10</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">40.6% of bankroll</span>
           </div>
@@ -812,17 +826,17 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ ORL</span>
             <span class="history-spread">(ORL -5.0)</span>
-            <span class="history-amount">— <span class="num">$1.30</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.30</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">25.0% of bankroll</span>
           </div>
-          <div class="history-outcome">ORL missed — CLE won by 18</div>
+          <div class="history-outcome">ORL missed, CLE won by 18</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">UTA @ CHI</span>
             <span class="history-spread">(CHI -5.0)</span>
-            <span class="history-amount">— <span class="num">$1.30</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.30</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">25.0% of bankroll</span>
           </div>
@@ -836,11 +850,11 @@
           <div class="history-bet">
             <span class="history-matchup">DEN @ POR</span>
             <span class="history-spread">(POR -2.0)</span>
-            <span class="history-amount">— <span class="num">$0.41*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.41*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">7.3% of bankroll</span>
           </div>
-          <div class="history-outcome">POR missed — DEN won by 9</div>
+          <div class="history-outcome">POR missed, DEN won by 9</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -850,7 +864,7 @@
           <div class="history-bet">
             <span class="history-matchup">GSW @ MEM</span>
             <span class="history-spread">(MEM -2.5)</span>
-            <span class="history-amount">— <span class="num">$1.46</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.46</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">35.0% of bankroll</span>
           </div>
@@ -864,17 +878,17 @@
           <div class="history-bet">
             <span class="history-matchup">ATL @ POR</span>
             <span class="history-spread">(POR -2.0)</span>
-            <span class="history-amount">— <span class="num">$1.09</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.09</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">25.0% of bankroll</span>
           </div>
-          <div class="history-outcome">POR missed — ATL won by 7</div>
+          <div class="history-outcome">POR missed, ATL won by 7</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">NYK @ MIA</span>
             <span class="history-spread">(NYK -1.0)</span>
-            <span class="history-amount">— <span class="num">$1.09</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.09</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">25.0% of bankroll</span>
           </div>
@@ -888,17 +902,17 @@
           <div class="history-bet">
             <span class="history-matchup">OKC @ PHX</span>
             <span class="history-spread">(OKC -2.0)</span>
-            <span class="history-amount">— <span class="num">$0.33*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.33*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">9.1% of bankroll</span>
           </div>
-          <div class="history-outcome">PHX missed — OKC won by 19</div>
+          <div class="history-outcome">PHX missed, OKC won by 19</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">CLE @ MIA</span>
             <span class="history-spread">(MIA -3.5)</span>
-            <span class="history-amount">— <span class="num">$1.31</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.31</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">36.0% of bankroll</span>
           </div>
@@ -912,11 +926,11 @@
           <div class="history-bet">
             <span class="history-matchup">BOS @ ATL</span>
             <span class="history-spread">(BOS -1.5)</span>
-            <span class="history-amount">— <span class="num">$0.34*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.34*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">8.6% of bankroll</span>
           </div>
-          <div class="history-outcome">ATL missed — BOS won by 14</div>
+          <div class="history-outcome">ATL missed, BOS won by 14</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -926,21 +940,21 @@
           <div class="history-bet">
             <span class="history-matchup">GSW @ NOP</span>
             <span class="history-spread">(GSW -1.5)</span>
-            <span class="history-amount">— <span class="num">$0.62*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.62*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">8.8% of bankroll</span>
           </div>
-          <div class="history-outcome">NOP missed — GSW won by 1</div>
+          <div class="history-outcome">NOP missed, GSW won by 1</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">BKN @ CHI</span>
             <span class="history-spread">(CHI -6.5)</span>
-            <span class="history-amount">— <span class="num">$2.48</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.48</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">35.0% of bankroll</span>
           </div>
-          <div class="history-outcome">CHI missed — BKN won by 27</div>
+          <div class="history-outcome">CHI missed, BKN won by 27</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -950,17 +964,17 @@
           <div class="history-bet">
             <span class="history-matchup">LAL @ OKC</span>
             <span class="history-spread">(OKC -2.5)</span>
-            <span class="history-amount">— <span class="num">$1.99</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.99</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">19.9% of bankroll</span>
           </div>
-          <div class="history-outcome">OKC missed — LAL won by 4</div>
+          <div class="history-outcome">OKC missed, LAL won by 4</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">LAC @ MIN</span>
             <span class="history-spread">(MIN -9.5)</span>
-            <span class="history-amount">— <span class="num">$0.56*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.56*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">5.6% of bankroll</span>
           </div>
@@ -970,7 +984,7 @@
           <div class="history-bet">
             <span class="history-matchup">SAC @ DEN</span>
             <span class="history-spread">(DEN -13.5)</span>
-            <span class="history-amount">— <span class="num">$0.46*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.46*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">4.6% of bankroll</span>
           </div>
@@ -980,11 +994,11 @@
           <div class="history-bet">
             <span class="history-matchup">WAS @ NYK</span>
             <span class="history-spread">(NYK -16.5)</span>
-            <span class="history-amount">— <span class="num">$1.99</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.99</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">19.9% of bankroll</span>
           </div>
-          <div class="history-outcome">NYK missed — WAS won by 3</div>
+          <div class="history-outcome">NYK missed, WAS won by 3</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -994,21 +1008,21 @@
           <div class="history-bet">
             <span class="history-matchup">BOS @ DET</span>
             <span class="history-spread">(DET -2.0)</span>
-            <span class="history-amount">— <span class="num">$1.43*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.43*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">8.1% of bankroll</span>
           </div>
-          <div class="history-outcome">DET missed — BOS won by 14</div>
+          <div class="history-outcome">DET missed, BOS won by 14</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">MEM @ POR</span>
             <span class="history-spread">(POR -6.5)</span>
-            <span class="history-amount">— <span class="num">$6.17</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.17</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">35.0% of bankroll</span>
           </div>
-          <div class="history-outcome">POR missed — MEM won by 14</div>
+          <div class="history-outcome">POR missed, MEM won by 14</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1018,7 +1032,7 @@
           <div class="history-bet">
             <span class="history-matchup">PHI @ ATL</span>
             <span class="history-spread">(ATL -2.5)</span>
-            <span class="history-amount">— <span class="num">$1.63*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.63*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.3% of bankroll</span>
           </div>
@@ -1032,7 +1046,7 @@
           <div class="history-bet">
             <span class="history-matchup">UTA @ POR</span>
             <span class="history-spread">(POR -12.5)</span>
-            <span class="history-amount">— <span class="num">$1.30*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.30*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">8.2% of bankroll</span>
           </div>
@@ -1042,11 +1056,11 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ CHI</span>
             <span class="history-spread">(CLE -1.5)</span>
-            <span class="history-amount">— <span class="num">$1.21*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.21*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">7.7% of bankroll</span>
           </div>
-          <div class="history-outcome">CHI missed — CLE won by 12</div>
+          <div class="history-outcome">CHI missed, CLE won by 12</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1056,7 +1070,7 @@
           <div class="history-bet">
             <span class="history-matchup">MEM @ DET</span>
             <span class="history-spread">(DET -9.0)</span>
-            <span class="history-amount">— <span class="num">$4.46</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.46</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">35.0% of bankroll</span>
           </div>
@@ -1070,7 +1084,7 @@
           <div class="history-bet">
             <span class="history-matchup">ATL @ MIA</span>
             <span class="history-spread">(MIA -1.5)</span>
-            <span class="history-amount">— <span class="num">$2.80</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.80</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">17.8% of bankroll</span>
           </div>
@@ -1080,21 +1094,21 @@
           <div class="history-bet">
             <span class="history-matchup">MIN @ POR</span>
             <span class="history-spread">(POR -1.5)</span>
-            <span class="history-amount">— <span class="num">$2.65</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.65</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">16.9% of bankroll</span>
           </div>
-          <div class="history-outcome">POR missed — MIN won by 9</div>
+          <div class="history-outcome">POR missed, MIN won by 9</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">UTA @ GSW</span>
             <span class="history-spread">(GSW -8.5)</span>
-            <span class="history-amount">— <span class="num">$2.40</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.40</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">15.3% of bankroll</span>
           </div>
-          <div class="history-outcome">GSW missed — UTA won by 4</div>
+          <div class="history-outcome">GSW missed, UTA won by 4</div>
         </li></ul>
   </div>
   </details>
@@ -1108,7 +1122,7 @@
           <div class="history-bet">
             <span class="history-matchup">WAS @ CHA</span>
             <span class="history-spread">(CHA -8.5)</span>
-            <span class="history-amount">— <span class="num">$5.36</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$5.36</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">40.0% of bankroll</span>
           </div>
@@ -1118,11 +1132,11 @@
           <div class="history-bet">
             <span class="history-matchup">BOS @ DAL</span>
             <span class="history-spread">(BOS -4.5)</span>
-            <span class="history-amount">— <span class="num">$1.34*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.34*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.0% of bankroll</span>
           </div>
-          <div class="history-outcome">DAL missed — BOS won by 24</div>
+          <div class="history-outcome">DAL missed, BOS won by 24</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1132,31 +1146,31 @@
           <div class="history-bet">
             <span class="history-matchup">ATL @ NYK</span>
             <span class="history-spread">(NYK -8.0)</span>
-            <span class="history-amount">— <span class="num">$5.24</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$5.24</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">19.5% of bankroll</span>
           </div>
-          <div class="history-outcome">NYK missed — ATL won by 24</div>
+          <div class="history-outcome">NYK missed, ATL won by 24</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">BOS @ SAS</span>
             <span class="history-spread">(SAS -5.0)</span>
-            <span class="history-amount">— <span class="num">$6.54</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.54</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">24.4% of bankroll</span>
           </div>
-          <div class="history-outcome">SAS missed — BOS won by 5</div>
+          <div class="history-outcome">SAS missed, BOS won by 5</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">MIA @ CLE</span>
             <span class="history-spread">(CLE -2.5)</span>
-            <span class="history-amount">— <span class="num">$1.64*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.64*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">6.1% of bankroll</span>
           </div>
-          <div class="history-outcome">CLE missed — MIA won by 8</div>
+          <div class="history-outcome">CLE missed, MIA won by 8</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1166,7 +1180,7 @@
           <div class="history-bet">
             <span class="history-matchup">IND @ CHI</span>
             <span class="history-spread">(CHI -4.5)</span>
-            <span class="history-amount">— <span class="num">$1.66*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.66*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">8.0% of bankroll</span>
           </div>
@@ -1176,7 +1190,7 @@
           <div class="history-bet">
             <span class="history-matchup">ORL @ WAS</span>
             <span class="history-spread">(ORL -4.0)</span>
-            <span class="history-amount">— <span class="num">$6.02</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.02</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">29.0% of bankroll</span>
           </div>
@@ -1190,27 +1204,27 @@
           <div class="history-bet">
             <span class="history-matchup">MEM @ MIN</span>
             <span class="history-spread">(MIN -8.0)</span>
-            <span class="history-amount">— <span class="num">$4.35</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.35</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">13.7% of bankroll</span>
           </div>
-          <div class="history-outcome">MIN missed — MEM won by 5</div>
+          <div class="history-outcome">MIN missed, MEM won by 5</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">NOP @ LAC</span>
             <span class="history-spread">(LAC -6.0)</span>
-            <span class="history-amount">— <span class="num">$4.30</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.30</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">13.6% of bankroll</span>
           </div>
-          <div class="history-outcome">LAC missed — NOP won by 1</div>
+          <div class="history-outcome">LAC missed, NOP won by 1</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">LAL @ SAS</span>
             <span class="history-spread">(SAS -6.5)</span>
-            <span class="history-amount">— <span class="num">$3.20</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$3.20</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">10.1% of bankroll</span>
           </div>
@@ -1220,11 +1234,11 @@
           <div class="history-bet">
             <span class="history-matchup">MIA @ NYK</span>
             <span class="history-spread">(NYK -9.0)</span>
-            <span class="history-amount">— <span class="num">$4.01</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.01</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">12.6% of bankroll</span>
           </div>
-          <div class="history-outcome">NYK missed — MIA won by 3</div>
+          <div class="history-outcome">NYK missed, MIA won by 3</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1234,7 +1248,7 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ NYK</span>
             <span class="history-spread">(NYK -8.5)</span>
-            <span class="history-amount">— <span class="num">$6.47</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.47</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">17.5% of bankroll</span>
           </div>
@@ -1244,17 +1258,17 @@
           <div class="history-bet">
             <span class="history-matchup">CHI @ CHA</span>
             <span class="history-spread">(CHA -5.0)</span>
-            <span class="history-amount">— <span class="num">$5.52</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$5.52</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">14.9% of bankroll</span>
           </div>
-          <div class="history-outcome">CHA missed — CHI won by 2</div>
+          <div class="history-outcome">CHA missed, CHI won by 2</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">SAS @ POR</span>
             <span class="history-spread">(SAS -3.0)</span>
-            <span class="history-amount">— <span class="num">$1.16*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.16*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">3.1% of bankroll</span>
           </div>
@@ -1264,11 +1278,11 @@
           <div class="history-bet">
             <span class="history-matchup">BKN @ MIL</span>
             <span class="history-spread">(MIL -4.0)</span>
-            <span class="history-amount">— <span class="num">$5.35</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$5.35</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">14.5% of bankroll</span>
           </div>
-          <div class="history-outcome">MIL missed — BKN won by 7</div>
+          <div class="history-outcome">MIL missed, BKN won by 7</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1278,11 +1292,11 @@
           <div class="history-bet">
             <span class="history-matchup">DET @ ORL</span>
             <span class="history-spread">(DET -3.5)</span>
-            <span class="history-amount">— <span class="num">$3.55*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$3.55*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">8.8% of bankroll</span>
           </div>
-          <div class="history-outcome">ORL missed — DET won by 18</div>
+          <div class="history-outcome">ORL missed, DET won by 18</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1292,7 +1306,7 @@
           <div class="history-bet">
             <span class="history-matchup">PHX @ NOP</span>
             <span class="history-spread">(PHX -4.0)</span>
-            <span class="history-amount">— <span class="num">$10.29</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$10.29</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">22.7% of bankroll</span>
           </div>
@@ -1302,21 +1316,21 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ CHI</span>
             <span class="history-spread">(CLE -4.5)</span>
-            <span class="history-amount">— <span class="num">$10.25</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$10.25</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">22.6% of bankroll</span>
           </div>
-          <div class="history-outcome">CLE missed — CHI won by 14</div>
+          <div class="history-outcome">CLE missed, CHI won by 14</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">MEM @ CHA</span>
             <span class="history-spread">(CHA -3.0)</span>
-            <span class="history-amount">— <span class="num">$2.10*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.10*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">4.6% of bankroll</span>
           </div>
-          <div class="history-outcome">CHA missed — MEM won by 6</div>
+          <div class="history-outcome">CHA missed, MEM won by 6</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1326,7 +1340,7 @@
           <div class="history-bet">
             <span class="history-matchup">MEM @ MIN</span>
             <span class="history-spread">(MIN -8.0)</span>
-            <span class="history-amount">— <span class="num">$5.20</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$5.20</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">14.2% of bankroll</span>
           </div>
@@ -1336,7 +1350,7 @@
           <div class="history-bet">
             <span class="history-matchup">LAC @ DAL</span>
             <span class="history-spread">(DAL -1.0)</span>
-            <span class="history-amount">— <span class="num">$3.85</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$3.85</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.5% of bankroll</span>
           </div>
@@ -1350,7 +1364,7 @@
           <div class="history-bet">
             <span class="history-matchup">SAC @ LAL</span>
             <span class="history-spread">(LAL -15.0)</span>
-            <span class="history-amount">— <span class="num">$5.07</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$5.07</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">14.2% of bankroll</span>
           </div>
@@ -1360,11 +1374,11 @@
           <div class="history-bet">
             <span class="history-matchup">WAS @ CHI</span>
             <span class="history-spread">(CHI -7.0)</span>
-            <span class="history-amount">— <span class="num">$3.74</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$3.74</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.5% of bankroll</span>
           </div>
-          <div class="history-outcome">CHI missed — WAS won by 4</div>
+          <div class="history-outcome">CHI missed, WAS won by 4</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1374,7 +1388,7 @@
           <div class="history-bet">
             <span class="history-matchup">BOS @ DEN</span>
             <span class="history-spread">(BOS -1.0)</span>
-            <span class="history-amount">— <span class="num">$1.26*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.26*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">3.6% of bankroll</span>
           </div>
@@ -1384,11 +1398,11 @@
           <div class="history-bet">
             <span class="history-matchup">GSW @ DAL</span>
             <span class="history-spread">(GSW -0.5)</span>
-            <span class="history-amount">— <span class="num">$1.06*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.06*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">3.0% of bankroll</span>
           </div>
-          <div class="history-outcome">GSW missed — DAL won by 22</div>
+          <div class="history-outcome">GSW missed, DAL won by 22</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1398,17 +1412,17 @@
           <div class="history-bet">
             <span class="history-matchup">UTA @ LAC</span>
             <span class="history-spread">(LAC -10.5)</span>
-            <span class="history-amount">— <span class="num">$4.21</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.21</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">11.6% of bankroll</span>
           </div>
-          <div class="history-outcome">LAC missed — UTA won by 25</div>
+          <div class="history-outcome">LAC missed, UTA won by 25</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">POR @ MIN</span>
             <span class="history-spread">(MIN -4.5)</span>
-            <span class="history-amount">— <span class="num">$3.82</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$3.82</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.5% of bankroll</span>
           </div>
@@ -1422,17 +1436,17 @@
           <div class="history-bet">
             <span class="history-matchup">GSW @ NOP</span>
             <span class="history-spread">(GSW -4.0)</span>
-            <span class="history-amount">— <span class="num">$4.33</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.33</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">11.6% of bankroll</span>
           </div>
-          <div class="history-outcome">GSW missed — NOP won by 21</div>
+          <div class="history-outcome">GSW missed, NOP won by 21</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">POR @ MIN</span>
             <span class="history-spread">(MIN -4.0)</span>
-            <span class="history-amount">— <span class="num">$4.11</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.11</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">11.0% of bankroll</span>
           </div>
@@ -1446,7 +1460,7 @@
           <div class="history-bet">
             <span class="history-matchup">DAL @ BOS</span>
             <span class="history-spread">(BOS -12.5)</span>
-            <span class="history-amount">— <span class="num">$3.85</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$3.85</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">12.4% of bankroll</span>
           </div>
@@ -1456,7 +1470,7 @@
           <div class="history-bet">
             <span class="history-matchup">CHA @ LAC</span>
             <span class="history-spread">(LAC -2.5)</span>
-            <span class="history-amount">— <span class="num">$2.85</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.85</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">9.2% of bankroll</span>
           </div>
@@ -1470,7 +1484,7 @@
           <div class="history-bet">
             <span class="history-matchup">BKN @ MEM</span>
             <span class="history-spread">(MEM -6.5)</span>
-            <span class="history-amount">— <span class="num">$2.40</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.40</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">8.0% of bankroll</span>
           </div>
@@ -1480,11 +1494,11 @@
           <div class="history-bet">
             <span class="history-matchup">CHI @ MIN</span>
             <span class="history-spread">(MIN -12.5)</span>
-            <span class="history-amount">— <span class="num">$0.67</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.67</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">2.2% of bankroll</span>
           </div>
-          <div class="history-outcome">MIN missed — CHI won by 11</div>
+          <div class="history-outcome">MIN missed, CHI won by 11</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1494,7 +1508,7 @@
           <div class="history-bet">
             <span class="history-matchup">UTA @ HOU</span>
             <span class="history-spread">(HOU -15.5)</span>
-            <span class="history-amount">— <span class="num">$2.97</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.97</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.7% of bankroll</span>
           </div>
@@ -1504,11 +1518,11 @@
           <div class="history-bet">
             <span class="history-matchup">NYK @ IND</span>
             <span class="history-spread">(NYK -10.5)</span>
-            <span class="history-amount">— <span class="num">$0.65*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.65*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.3% of bankroll</span>
           </div>
-          <div class="history-outcome">NYK missed — IND won by 2</div>
+          <div class="history-outcome">NYK missed, IND won by 2</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1518,11 +1532,11 @@
           <div class="history-bet">
             <span class="history-matchup">CHA @ PHX</span>
             <span class="history-spread">(Pick&#x27;em)</span>
-            <span class="history-amount">— <span class="num">$0.54*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.54*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">1.9% of bankroll</span>
           </div>
-          <div class="history-outcome">CHA missed — PHX won by 5</div>
+          <div class="history-outcome">CHA missed, PHX won by 5</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1532,21 +1546,21 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ NYK</span>
             <span class="history-spread">(NYK -6.0)</span>
-            <span class="history-amount">— <span class="num">$3.33</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$3.33</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.2% of bankroll</span>
           </div>
-          <div class="history-outcome">NYK missed — CLE won by 8</div>
+          <div class="history-outcome">NYK missed, CLE won by 8</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">BOS @ TOR</span>
             <span class="history-spread">(BOS -2.0)</span>
-            <span class="history-amount">— <span class="num">$0.81*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.81*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.5% of bankroll</span>
           </div>
-          <div class="history-outcome">TOR missed — BOS won by 5</div>
+          <div class="history-outcome">TOR missed, BOS won by 5</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1556,21 +1570,21 @@
           <div class="history-bet">
             <span class="history-matchup">ORL @ SAC</span>
             <span class="history-spread">(ORL -7.0)</span>
-            <span class="history-amount">— <span class="num">$0.84*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.84*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.5% of bankroll</span>
           </div>
-          <div class="history-outcome">SAC missed — ORL won by 7</div>
+          <div class="history-outcome">SAC missed, ORL won by 7</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">LAC @ PHX</span>
             <span class="history-spread">(PHX -2.5)</span>
-            <span class="history-amount">— <span class="num">$0.84*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.84*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.5% of bankroll</span>
           </div>
-          <div class="history-outcome">LAC missed — PHX won by 23</div>
+          <div class="history-outcome">LAC missed, PHX won by 23</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1580,7 +1594,7 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ CHA</span>
             <span class="history-spread">(CHA -1.5)</span>
-            <span class="history-amount">— <span class="num">$0.85*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.85*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.5% of bankroll</span>
           </div>
@@ -1590,11 +1604,11 @@
           <div class="history-bet">
             <span class="history-matchup">LAL @ ATL</span>
             <span class="history-spread">(ATL -1.0)</span>
-            <span class="history-amount">— <span class="num">$0.71*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.71*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.1% of bankroll</span>
           </div>
-          <div class="history-outcome">ATL missed — LAL won by 10</div>
+          <div class="history-outcome">ATL missed, LAL won by 10</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1604,7 +1618,7 @@
           <div class="history-bet">
             <span class="history-matchup">NOP @ LAC</span>
             <span class="history-spread">(LAC -8.5)</span>
-            <span class="history-amount">— <span class="num">$0.82*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.82*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.5% of bankroll</span>
           </div>
@@ -1618,7 +1632,7 @@
           <div class="history-bet">
             <span class="history-matchup">OKC @ MEM</span>
             <span class="history-spread">(OKC -17.0)</span>
-            <span class="history-amount">— <span class="num">$3.29</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$3.29</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.3% of bankroll</span>
           </div>
@@ -1628,11 +1642,11 @@
           <div class="history-bet">
             <span class="history-matchup">MIN @ NOP</span>
             <span class="history-spread">(MIN -5.5)</span>
-            <span class="history-amount">— <span class="num">$0.82</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.82</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.6% of bankroll</span>
           </div>
-          <div class="history-outcome">NOP missed — MIN won by 6</div>
+          <div class="history-outcome">NOP missed, MIN won by 6</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1642,17 +1656,17 @@
           <div class="history-bet">
             <span class="history-matchup">PHI @ DET</span>
             <span class="history-spread">(DET -9.5)</span>
-            <span class="history-amount">— <span class="num">$4.25</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.25</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">12.7% of bankroll</span>
           </div>
-          <div class="history-outcome">DET missed — PHI won by 6</div>
+          <div class="history-outcome">DET missed, PHI won by 6</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">CLE @ OKC</span>
             <span class="history-spread">(OKC -9.5)</span>
-            <span class="history-amount">— <span class="num">$4.14</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.14</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">12.4% of bankroll</span>
           </div>
@@ -1666,21 +1680,21 @@
           <div class="history-bet">
             <span class="history-matchup">TOR @ LAC</span>
             <span class="history-spread">(LAC -1.5)</span>
-            <span class="history-amount">— <span class="num">$1.24*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.24*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">3.1% of bankroll</span>
           </div>
-          <div class="history-outcome">LAC missed — TOR won by 7</div>
+          <div class="history-outcome">LAC missed, TOR won by 7</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">WAS @ ORL</span>
             <span class="history-spread">(ORL -16.5)</span>
-            <span class="history-amount">— <span class="num">$4.92</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.92</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">12.4% of bankroll</span>
           </div>
-          <div class="history-outcome">ORL missed — WAS won by 9</div>
+          <div class="history-outcome">ORL missed, WAS won by 9</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1690,11 +1704,11 @@
           <div class="history-bet">
             <span class="history-matchup">BKN @ IND</span>
             <span class="history-spread">(IND -5.5)</span>
-            <span class="history-amount">— <span class="num">$4.59</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.59</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.4% of bankroll</span>
           </div>
-          <div class="history-outcome">IND missed — BKN won by 8</div>
+          <div class="history-outcome">IND missed, BKN won by 8</div>
         </li></ul>
   </div>
   </details>
@@ -1708,7 +1722,7 @@
           <div class="history-bet">
             <span class="history-matchup">MIN @ SAS</span>
             <span class="history-spread">(SAS -9.0)</span>
-            <span class="history-amount">— <span class="num">$4.33</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.33</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.6% of bankroll</span>
           </div>
@@ -1718,11 +1732,11 @@
           <div class="history-bet">
             <span class="history-matchup">PHI @ CHA</span>
             <span class="history-spread">(CHA -5.5)</span>
-            <span class="history-amount">— <span class="num">$0.89</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$0.89</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.2% of bankroll</span>
           </div>
-          <div class="history-outcome">CHA missed — PHI won by 5</div>
+          <div class="history-outcome">CHA missed, PHI won by 5</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1732,21 +1746,21 @@
           <div class="history-bet">
             <span class="history-matchup">CHA @ WAS</span>
             <span class="history-spread">(CHA -13.5)</span>
-            <span class="history-amount">— <span class="num">$6.44</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.44</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">13.2% of bankroll</span>
           </div>
-          <div class="history-outcome">CHA missed — WAS won by 16</div>
+          <div class="history-outcome">CHA missed, WAS won by 16</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">LAC @ MIN</span>
             <span class="history-spread">(MIN -4.5)</span>
-            <span class="history-amount">— <span class="num">$1.34*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.34*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.7% of bankroll</span>
           </div>
-          <div class="history-outcome">LAC missed — MIN won by 26</div>
+          <div class="history-outcome">LAC missed, MIN won by 26</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1756,7 +1770,7 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ ATL</span>
             <span class="history-spread">(Pick&#x27;em)</span>
-            <span class="history-amount">— <span class="num">$4.18</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.18</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">9.4% of bankroll</span>
           </div>
@@ -1770,17 +1784,17 @@
           <div class="history-bet">
             <span class="history-matchup">LAL @ LAC</span>
             <span class="history-spread">(LAC -0.5)</span>
-            <span class="history-amount">— <span class="num">$5.71</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$5.71</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">12.0% of bankroll</span>
           </div>
-          <div class="history-outcome">LAC missed — LAL won by 16</div>
+          <div class="history-outcome">LAC missed, LAL won by 16</div>
         </li>
         <li class="history-item history-won">
           <div class="history-bet">
             <span class="history-matchup">PHI @ IND</span>
             <span class="history-spread">(PHI -5.0)</span>
-            <span class="history-amount">— <span class="num">$1.28*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.28*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.7% of bankroll</span>
           </div>
@@ -1794,7 +1808,7 @@
           <div class="history-bet">
             <span class="history-matchup">DET @ NYK</span>
             <span class="history-spread">(NYK -3.0)</span>
-            <span class="history-amount">— <span class="num">$4.89</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.89</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">11.0% of bankroll</span>
           </div>
@@ -1808,7 +1822,7 @@
           <div class="history-bet">
             <span class="history-matchup">ATL @ HOU</span>
             <span class="history-spread">(HOU -5.0)</span>
-            <span class="history-amount">— <span class="num">$1.26*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.26*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">3.1% of bankroll</span>
           </div>
@@ -1818,7 +1832,7 @@
           <div class="history-bet">
             <span class="history-matchup">WAS @ CHA</span>
             <span class="history-spread">(CHA -18.5)</span>
-            <span class="history-amount">— <span class="num">$4.38</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$4.38</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">10.9% of bankroll</span>
           </div>
@@ -1832,21 +1846,21 @@
           <div class="history-bet">
             <span class="history-matchup">ORL @ NYK</span>
             <span class="history-spread">(NYK -8.5)</span>
-            <span class="history-amount">— <span class="num">$6.03</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.03</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">11.3% of bankroll</span>
           </div>
-          <div class="history-outcome">NYK missed — ORL won by 9</div>
+          <div class="history-outcome">NYK missed, ORL won by 9</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">MEM @ SAC</span>
             <span class="history-spread">(SAC -3.0)</span>
-            <span class="history-amount">— <span class="num">$7.08</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$7.08</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">13.3% of bankroll</span>
           </div>
-          <div class="history-outcome">SAC missed — MEM won by 11</div>
+          <div class="history-outcome">SAC missed, MEM won by 11</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1856,7 +1870,7 @@
           <div class="history-bet">
             <span class="history-matchup">MIA @ CHA</span>
             <span class="history-spread">(CHA -6.0)</span>
-            <span class="history-amount">— <span class="num">$1.28*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.28*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.8% of bankroll</span>
           </div>
@@ -1866,7 +1880,7 @@
           <div class="history-bet">
             <span class="history-matchup">SAS @ DAL</span>
             <span class="history-spread">(SAS -14.5)</span>
-            <span class="history-amount">— <span class="num">$5.98</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$5.98</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">13.0% of bankroll</span>
           </div>
@@ -1880,21 +1894,21 @@
           <div class="history-bet">
             <span class="history-matchup">ATL @ CHA</span>
             <span class="history-spread">(CHA -4.0)</span>
-            <span class="history-amount">— <span class="num">$1.56*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.56*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.9% of bankroll</span>
           </div>
-          <div class="history-outcome">CHA missed — ATL won by 47</div>
+          <div class="history-outcome">CHA missed, ATL won by 47</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">MEM @ GSW</span>
             <span class="history-spread">(GSW -8.0)</span>
-            <span class="history-amount">— <span class="num">$6.13</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.13</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">11.5% of bankroll</span>
           </div>
-          <div class="history-outcome">GSW missed — MEM won by 3</div>
+          <div class="history-outcome">GSW missed, MEM won by 3</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1904,7 +1918,7 @@
           <div class="history-bet">
             <span class="history-matchup">CHA @ BKN</span>
             <span class="history-spread">(CHA -11.0)</span>
-            <span class="history-amount">— <span class="num">$6.63</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.63</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">13.5% of bankroll</span>
           </div>
@@ -1914,11 +1928,11 @@
           <div class="history-bet">
             <span class="history-matchup">MIL @ WAS</span>
             <span class="history-spread">(MIL -3.5)</span>
-            <span class="history-amount">— <span class="num">$1.43*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.43*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.9% of bankroll</span>
           </div>
-          <div class="history-outcome">MIL missed — WAS won by 12</div>
+          <div class="history-outcome">MIL missed, WAS won by 12</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -1928,24 +1942,25 @@
           <div class="history-bet">
             <span class="history-matchup">PHI @ NYK</span>
             <span class="history-spread">(NYK -10.0)</span>
-            <span class="history-amount">— <span class="num">$6.71</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$6.71</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">11.7% of bankroll</span>
           </div>
-          <div class="history-outcome">NYK missed — PHI won by 6</div>
+          <div class="history-outcome">NYK missed, PHI won by 6</div>
         </li>
         <li class="history-item history-lost">
           <div class="history-bet">
             <span class="history-matchup">OKC @ SAS</span>
             <span class="history-spread">(SAS -1.5)</span>
-            <span class="history-amount">— <span class="num">$1.61*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$1.61*</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">2.8% of bankroll</span>
           </div>
-          <div class="history-outcome">SAS missed — OKC won by 12</div>
+          <div class="history-outcome">SAS missed, OKC won by 12</div>
         </li></ul>
   </div>
   </details>
+  <div class="hist-season"><span class="hs-name">2025-26 Season</span><span class="hm-rec">7-3</span><span class="hm-pnl pos">+$7.29</span></div>
   <details class="hist-month">
     <summary><span class="hm-name">June 2026</span><span class="hm-rec">1-1</span><span class="hm-pnl neg">-$8.37</span></summary>
     
@@ -1956,7 +1971,7 @@
           <div class="history-bet">
             <span class="history-matchup">SAS @ NYK</span>
             <span class="history-spread">(NYK -0.5)</span>
-            <span class="history-amount">— <span class="num">$15.88</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$15.88</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">36.1% of bankroll</span>
           </div>
@@ -1970,11 +1985,11 @@
           <div class="history-bet">
             <span class="history-matchup">SAS @ NYK</span>
             <span class="history-spread">(NYK -0.5)</span>
-            <span class="history-amount">— <span class="num">$21.63</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$21.63</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">32.9% of bankroll</span>
           </div>
-          <div class="history-outcome">NYK missed — SAS won by 4</div>
+          <div class="history-outcome">NYK missed, SAS won by 4</div>
         </li></ul>
   </div>
   </details>
@@ -1988,11 +2003,11 @@
           <div class="history-bet">
             <span class="history-matchup">SAS @ OKC</span>
             <span class="history-spread">(OKC -3.5)</span>
-            <span class="history-amount">— <span class="num">$16.93</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$16.93</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">20.5% of bankroll</span>
           </div>
-          <div class="history-outcome">OKC missed — SAS won by 8</div>
+          <div class="history-outcome">OKC missed, SAS won by 8</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -2002,7 +2017,7 @@
           <div class="history-bet">
             <span class="history-matchup">OKC @ SAS</span>
             <span class="history-spread">(SAS -1.5)</span>
-            <span class="history-amount">— <span class="num">$19.27</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$19.27</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">27.7% of bankroll</span>
           </div>
@@ -2016,7 +2031,7 @@
           <div class="history-bet">
             <span class="history-matchup">SAS @ OKC</span>
             <span class="history-spread">(OKC -3.5)</span>
-            <span class="history-amount">— <span class="num">$13.82*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$13.82*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">22.9% of bankroll</span>
           </div>
@@ -2030,7 +2045,7 @@
           <div class="history-bet">
             <span class="history-matchup">OKC @ SAS</span>
             <span class="history-spread">(SAS -1.5)</span>
-            <span class="history-amount">— <span class="num">$16.64</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$16.64</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">35.1% of bankroll</span>
           </div>
@@ -2044,7 +2059,7 @@
           <div class="history-bet">
             <span class="history-matchup">NYK @ CLE</span>
             <span class="history-spread">(NYK -1.0)</span>
-            <span class="history-amount">— <span class="num">$2.66*</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$2.66*</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">6.0% of bankroll</span>
           </div>
@@ -2058,11 +2073,11 @@
           <div class="history-bet">
             <span class="history-matchup">OKC @ SAS</span>
             <span class="history-spread">(SAS -1.5)</span>
-            <span class="history-amount">— <span class="num">$21.69</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$21.69</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">33.0% of bankroll</span>
           </div>
-          <div class="history-outcome">SAS missed — OKC won by 15</div>
+          <div class="history-outcome">SAS missed, OKC won by 15</div>
         </li></ul>
   </div>
   <div class="history-day">
@@ -2072,7 +2087,7 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ NYK</span>
             <span class="history-spread">(NYK -6.0)</span>
-            <span class="history-amount">— <span class="num">$18.18</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$18.18</span> recommended wager</span>
             <span class="history-tier">(high confidence)</span>
             <span class="history-pct">32.6% of bankroll</span>
           </div>
@@ -2086,7 +2101,7 @@
           <div class="history-bet">
             <span class="history-matchup">CLE @ NYK</span>
             <span class="history-spread">(NYK -6.0)</span>
-            <span class="history-amount">— <span class="num">$13.25</span> recommended wager</span>
+            <span class="history-amount">- <span class="num">$13.25</span> recommended wager</span>
             <span class="history-tier">(medium confidence)</span>
             <span class="history-pct">26.5% of bankroll</span>
           </div>
