@@ -666,13 +666,13 @@
       <div class="bet-callout">
         <div class="bet-label">Suggested Bet</div>
         <div class="bet-amount">No bet</div>
-        <div class="bet-formula">exposure budget used (rank #3)</div>
+        <div class="bet-formula">injury guard</div>
         
       </div>
     </div>
     <div class="direction-row">
-      <div class="direction-tag tag-contrarian">Contrarian Opportunity (Strong)</div>
-      <div class="direction-text"><strong>Tail the underdog</strong>, model picks Golden State Warriors (HOME), contrarian to market's pick. <strong>Not wagered:</strong> the daily exposure budget (50% of bankroll) was used up before this pick (ranked <span class="num">#3</span> by attractiveness).</div>
+      <div class="direction-tag tag-contrarian">Contrarian Opportunity</div>
+      <div class="direction-text"><strong>Tail the underdog</strong>, model picks Golden State Warriors (HOME), contrarian to market's pick. <strong>Not wagered:</strong> injury guard, GSW without Al Horford, Stephen Curry (-31% of expected production).</div>
     </div>
     <div class="card-toggle"><span class="t-open">Show deep dive</span><span class="t-close">Hide deep dive</span></div>
     </summary>
@@ -704,16 +704,16 @@
         </div>
       </div>
       <div class="attractiveness">
-        <div><span class="attr-score">8.3</span><span class="attr-score-suffix"> / 10</span></div>
+        <div><span class="attr-score">6.8</span><span class="attr-score-suffix"> / 10</span></div>
         <div>
           <div class="attr-label">Attractiveness · HIGH tier</div>
-          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">deep market</span><span class="tag">partial confirmation</span><span class="tag">calibrated bin (±3pp)</span><span class="tag">daily limit: rank #3</span></div>
+          <div class="attr-tags"><span class="tag">strong edge</span><span class="tag">deep market</span><span class="tag">no signal confirmation</span><span class="tag">calibrated bin (±3pp)</span><span class="tag">daily limit: rank #0</span></div>
         </div>
       </div>
       <div class="analysis">
         <div class="panel-title">Analysis</div>
-        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Golden State <span class="num">57.4%</span> vs Polymarket&#x27;s <span class="num">41.5%</span>, a <span class="num">15.9</span>pp gap that is well outside noise.</li><li class="analysis-bullet">ELO marks Dallas as the road underdog, and Golden State&#x27;s shot-blocking profile actively suppresses opposing offenses at home.</li><li class="analysis-bullet">Dallas shows weaker net rating differentials (-<span class="num">6.1</span>) and point differential (-<span class="num">6.2</span>), both pushing against the market&#x27;s favorite.</li><li class="analysis-bullet">EV of <span class="num">$0.16</span> per dollar with ¼ Kelly confirms this is a strong, disciplined opportunity, not a gamble.</li><li class="analysis-bullet">Money flow (<span class="num">6.6%</span> leaning GSW) confirms the model&#x27;s side, adding minor structural support to the contrarian play.</li></ul>
-        <div class="tldr"><div class="tldr-label">TL;DR</div>Not wagered (daily exposure budget (<span class="num">50%</span> of bankroll)). Model favors Golden State Warriors because the market is overvaluing Dallas by <span class="num">15.9</span>pp while ELO, home defense, and net rating data all point to a Warriors win.</div>
+        <ul class="analysis-bullets"><li class="analysis-bullet">Model gives Golden State <span class="num">57.4%</span> vs Polymarket&#x27;s <span class="num">41.5%</span>, a <span class="num">15.9</span>pp gap that is signal, not noise.</li><li class="analysis-bullet">ELO marks Dallas as the road underdog, and Golden State&#x27;s defensive pressure (opponent blocks) adds structural home advantage.</li><li class="analysis-bullet">Dallas&#x27;s net rating edge is the main pushback, but ELO and home production metrics outweigh it here.</li><li class="analysis-bullet">Market money (<span class="num">83.5%</span> order book leaning away from Dallas) confirms the crowd isn&#x27;t fully buying the Mavs either.</li></ul>
+        <div class="tldr"><div class="tldr-label">TL;DR</div>Not wagered (injury guard, GSW without Al Horford, Stephen Curry (-<span class="num">31%</span> of expected production)). Model favors Golden State Warriors at home, the model sees a <span class="num">15.9</span>pp edge over market implied odds, delivering <span class="num">$0.16</span> EV per dollar bet.</div>
       </div>
     </div>
   </details>
@@ -6216,7 +6216,7 @@ Running score -26" tabindex="0"><circle cx="366.0" cy="181.7" r="9" fill="transp
 <footer>
   <p><strong>Methodology.</strong> Five-model stacked ensemble (Random Forest, XGBoost, Logistic Regression, LightGBM, Extra Trees). Bin-specific calibration error: ±3pp (middle), ±4pp (mid-tails), ±7pp (probability tails &lt; 0.30 or &gt; 0.85).</p>
   <p><strong>Sizing.</strong> Every qualifying pick is bet (no daily limit; total stakes capped at 50% of bankroll), ranked by attractiveness (ties broken by edge size). Stake = attractiveness/10 x 10% of bankroll, x0.25 for underdog picks, x0.50 when attractiveness is 3.3 or lower (marked *). Minimum attractiveness 5.5. Total stakes per day are capped at 50% of bankroll. Polymarket payout: net profit = bet_amount x (1/price - 1) on win, -bet_amount on loss.</p>
-  <p><strong>Model.</strong> v4_2026-05-19 · 130 features · stacked ensemble · updated 10:30 PM ET</p>
+  <p><strong>Model.</strong> v4_2026-05-19 · 130 features · stacked ensemble · updated 10:34 PM ET</p>
   <p><strong>Disclaimer.</strong> Personal research project. Predictions are not financial advice.</p>
 </footer>
 
